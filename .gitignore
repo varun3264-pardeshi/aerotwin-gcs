@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & Secrets (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+
+# Local Enclave Databases & Logs (NEVER COMMIT)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.bak
+*.log
+
+# Virtual Environments
+.venv
+env/
+venv/
+ENV/
+
+# Antigravity & Local Tools
+.gemini/
+scratch/
+cloudflared.exe
+
+# Golden Backup (local safety archive)
+BACKUP_TWIN_GCS_GOLDEN/
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
